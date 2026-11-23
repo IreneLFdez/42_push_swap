@@ -12,9 +12,8 @@
 
 #include "../../include/push_swap.h"
 
-/// @brief Rota los nodos de la pila, de forma que el último pasa a
-///			ser el primero.
-/// @param stack Pila cuyo orden se modifica.
+/// @brief Rotates all nodes in a stack. Last node becomes first.
+/// @param stack Stack to rotate.
 void	reverse_rotate(t_stack *stack)
 {
 	t_node	*first;
@@ -32,37 +31,42 @@ void	reverse_rotate(t_stack *stack)
 	first->prev = last;
 }
 
-/// @brief Rota la pila a.
-/// @param a Pila que se rota.
+/// @brief Reverse rotates stack a.
+/// @param a Stack a.
+/// @param options Reference to selected flags and move count.
+/// @param is_rrr Flag for when operation is called from rrr function.
 void	rra(t_stack *a, t_options *options, int is_rrr)
 {
 	reverse_rotate(a);
-	if (options->bench == 0)
+	if (!is_rrr)
+	{
 		write(1, "rra\n", 4);
-	if (is_rrr)
 		options->moves->rra++;
+	}
 }
 
-/// @brief Rota la pila b.
-/// @param b Pila que se rota.
+/// @brief Reverse rotates stack b.
+/// @param b Stack b.
+/// @param options Reference to selected flags and move count.
+/// @param is_rrr Flag for when operation is called from rrr function.
 void	rrb(t_stack *b, t_options *options, int is_rrr)
 {
 	reverse_rotate(b);
-	if (options->bench == 0)
+	if (!is_rrr)
+	{
 		write(1, "rrb\n", 4);
-	if (is_rrr)
 		options->moves->rrb++;
+	}
 }
 
-/// @brief rota dos pilas.
-/// @param a Primera pila que se rota.
-/// @param b Segunda pila que se nota.
+/// @brief Reverse rotates both stacks.
+/// @param a Stack a.
+/// @param b Stack b.
+/// @param options Reference to selected flags and move count.
 void	rrr(t_stack *a, t_stack *b, t_options *options)
 {
-	if (options->bench == 0)
-		options->bench = 1;
-	rra(a, &options, 1);
-	rrb(b, &options, 1);
+	rra(a, options, 1);
+	rrb(b, options, 1);
 	write(1, "rrr\n", 4);
 	options->moves->rrr++;
 }

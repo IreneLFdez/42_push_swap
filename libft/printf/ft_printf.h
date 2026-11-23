@@ -17,12 +17,15 @@
 # include <unistd.h>
 # include <stdio.h>
 
+int	ft_putstr_count(char *str, int out);
+int	ft_print_ptr_count(void *ptr, int out);
+int	ft_parse_format(char format, va_list *args, int out);
 int	ft_printf(const char *format, ...);
-int	ft_putchar(char c);
-int	ft_putstr_count(char *str);
-int	ft_putnbr_count(int nb);
-int	ft_putnbr_base_count(unsigned long long nbr, char *base);
-int	ft_print_ptr_count(void *ptr);
-int	ft_putfloat_count(double num);
+int	ft_printf_err(char const *format, ...);
+
+int	ft_putchar(char c, int out);
+int	ft_putnbr_count(int nb, int out);
+int	ft_putnbr_base_count(unsigned long long nbr, char *base, int out);
+int	ft_putfloat_count(double num, int out);
 
 #endif

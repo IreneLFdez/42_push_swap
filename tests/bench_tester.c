@@ -36,7 +36,7 @@ void	test_total_moves(void)
 
 	moves = (t_moves){0};
 
-	CHECK(total_moves(moves) == 0,
+	CHECK(total_moves(&moves) == 0,
 		"Return 0 when no operations were performed");
 
 	/* ONE OPERATION OF EACH TYPE */
@@ -53,7 +53,7 @@ void	test_total_moves(void)
 	moves.rrb = 1;
 	moves.rrr = 1;
 
-	CHECK(total_moves(moves) == 11,
+	CHECK(total_moves(&moves) == 11,
 		"Count all 11 operation types");
 
 	/* MULTIPLE OPERATIONS */
@@ -65,7 +65,7 @@ void	test_total_moves(void)
 	moves.ra = 10;
 	moves.rra = 2;
 
-	CHECK(total_moves(moves) == 20,
+	CHECK(total_moves(&moves) == 20,
 		"Sum multiple operations correctly");
 
 	/* ONLY PUSH OPERATIONS */
@@ -75,7 +75,7 @@ void	test_total_moves(void)
 	moves.pa = 15;
 	moves.pb = 25;
 
-	CHECK(total_moves(moves) == 40,
+	CHECK(total_moves(&moves) == 40,
 		"Count push operations");
 
 	/* ONLY ROTATIONS */
@@ -89,7 +89,7 @@ void	test_total_moves(void)
 	moves.rrb = 50;
 	moves.rrr = 60;
 
-	CHECK(total_moves(moves) == 210,
+	CHECK(total_moves(&moves) == 210,
 		"Count all rotation operations");
 }
 
@@ -106,23 +106,23 @@ void	test_print_strategy(void)
 	options.bench = 0;
 
 	options.strategy = STRATEGY_ADAPTIVE;
-	CHECK(ft_strncmp(print_strategy(options), "Adaptive", 9) == 0,
+	CHECK(ft_strncmp(print_strategy(&options), "Adaptive", 9) == 0,
 		"Return Adaptive strategy");
 
 	options.strategy = STRATEGY_SIMPLE;
-	CHECK(ft_strncmp(print_strategy(options), "Simple", 7) == 0,
+	CHECK(ft_strncmp(print_strategy(&options), "Simple", 7) == 0,
 		"Return Simple strategy");
 
 	options.strategy = STRATEGY_MEDIUM;
-	CHECK(ft_strncmp(print_strategy(options), "Medium", 7) == 0,
+	CHECK(ft_strncmp(print_strategy(&options), "Medium", 7) == 0,
 		"Return Medium strategy");
 
 	options.strategy = STRATEGY_COMPLEX;
-	CHECK(ft_strncmp(print_strategy(options), "Complex", 8) == 0,
+	CHECK(ft_strncmp(print_strategy(&options), "Complex", 8) == 0,
 		"Return Complex strategy");
 
 	options.strategy = (t_strategy)-1;
-	CHECK(ft_strncmp(print_strategy(options), "Error.", 7) == 0,
+	CHECK(ft_strncmp(print_strategy(&options), "Error.", 7) == 0,
 		"Handle invalid strategy");
 }
 
@@ -181,41 +181,41 @@ void	test_print_complexity(void)
 
 	options.strategy = STRATEGY_ADAPTIVE;
 
-	CHECK(ft_strncmp(print_complexity(options, 10.0), "O(n2)", 6) == 0,
+	CHECK(ft_strncmp(print_complexity(&options, 10.0), "O(n2)", 6) == 0,
 		"Adaptive complexity with low disorder");
 
-	CHECK(ft_strncmp(print_complexity(options, 35.0), "O(n√n)", 8) == 0,
+	CHECK(ft_strncmp(print_complexity(&options, 35.0), "O(n√n)", 8) == 0,
 		"Adaptive complexity with medium disorder");
 
-	CHECK(ft_strncmp(print_complexity(options, 80.0), "O(n log n)", 11) == 0,
+	CHECK(ft_strncmp(print_complexity(&options, 80.0), "O(n log n)", 11) == 0,
 		"Adaptive complexity with high disorder");
 
 	/* SIMPLE */
 
 	options.strategy = STRATEGY_SIMPLE;
 
-	CHECK(ft_strncmp(print_complexity(options, 80.0), "O(n2)", 6) == 0,
+	CHECK(ft_strncmp(print_complexity(&options, 80.0), "O(n2)", 6) == 0,
 		"Simple strategy returns O(n2)");
 
 	/* MEDIUM */
 
 	options.strategy = STRATEGY_MEDIUM;
 
-	CHECK(ft_strncmp(print_complexity(options, 80.0), "O(n√n)", 8) == 0,
+	CHECK(ft_strncmp(print_complexity(&options, 80.0), "O(n√n)", 8) == 0,
 		"Medium strategy returns O(n√n)");
 
 	/* COMPLEX */
 
 	options.strategy = STRATEGY_COMPLEX;
 
-	CHECK(ft_strncmp(print_complexity(options, 10.0), "O(n log n)", 11) == 0,
+	CHECK(ft_strncmp(print_complexity(&options, 10.0), "O(n log n)", 11) == 0,
 		"Complex strategy returns O(n log n)");
 
 	/* INVALID */
 
 	options.strategy = (t_strategy)-1;
 
-	CHECK(ft_strncmp(print_complexity(options, 50.0), "Error.", 7) == 0,
+	CHECK(ft_strncmp(print_complexity(&options, 50.0), "Error.", 7) == 0,
 		"Invalid strategy returns Error");
 }
 
@@ -249,20 +249,20 @@ void	test_print_bench(void)
 
 	printf("\n--- BENCHMARK OUTPUT TEST ---\n");
 
-	print_bench(35.0, options, moves);
+	print_bench(35.0, &options);
 
 	printf("\nExpected values:\n");
 	printf("Disorder: 35.000000%%\n");
 	printf("Strategy: Adaptive / O(n√n)\n");
 	printf("Total operations: 27\n");
 
-	CHECK(total_moves(moves) == 27,
+	CHECK(total_moves(&moves) == 27,
 		"Benchmark receives correct total operation count");
 
-	CHECK(ft_strncmp(print_strategy(options), "Adaptive", 9) == 0,
+	CHECK(ft_strncmp(print_strategy(&options), "Adaptive", 9) == 0,
 		"Benchmark receives correct strategy");
 
-	CHECK(ft_strncmp(print_complexity(options, 35.0), "O(n√n)", 8) == 0,
+	CHECK(ft_strncmp(print_complexity(&options, 35.0), "O(n√n)", 8) == 0,
 		"Benchmark receives correct complexity");
 
 	/* TEST DIFFERENT STRATEGY */
@@ -271,9 +271,9 @@ void	test_print_bench(void)
 
 	printf("\n--- SIMPLE STRATEGY BENCHMARK ---\n");
 
-	print_bench(10.0, options, moves);
+	print_bench(10.0, &options);
 
-	CHECK(ft_strncmp(print_strategy(options), "Simple", 7) == 0,
+	CHECK(ft_strncmp(print_strategy(&options), "Simple", 7) == 0,
 		"Print benchmark with Simple strategy");
 }
 

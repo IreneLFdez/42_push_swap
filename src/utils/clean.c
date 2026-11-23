@@ -54,3 +54,32 @@ void	*free_stack(t_stack *stack)
 	free(stack);
 	return (NULL);
 }
+
+void	*free_options(t_options *options)
+{
+	if (!options)
+		return (NULL);
+	options->bench = 0;
+	options->strategy = 0;
+	free_moves(options->moves);
+	return (NULL);
+}
+
+void	*free_moves(t_moves *moves)
+{
+	if (!moves)
+		return (NULL);
+	moves->sa = 0;
+	moves->sb = 0;
+	moves->ss = 0;
+	moves->pa = 0;
+	moves->pb = 0;
+	moves->ra = 0;
+	moves->rb = 0;
+	moves->rr = 0;
+	moves->rra = 0;
+	moves->rrb = 0;
+	moves->rrr = 0;
+	free(moves);
+	return (NULL);
+}

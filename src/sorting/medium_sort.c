@@ -12,8 +12,8 @@
 
 #include "../../include/push_swap.h"
 
-/// @brief Asigna un índice ordenado a cada nodo según su valor.
-/// @param a Pila a cuyos nodos se asigna el índice.
+/// @brief Assigns an index to each node based on its sorted value.
+/// @param a Stack to assign indexes.
 void	assign_indexes(t_stack *a)
 {
 	t_node	*current;
@@ -38,10 +38,11 @@ void	assign_indexes(t_stack *a)
 	}
 }
 
-/// @brief Pasa los elementos de a a b agrupándolos en chunks.
-/// @param a Pila de la que se extraen los nodos.
-/// @param b Pila a la que van los nodos.
-/// @param chunk_size Tamaño del chunk.
+/// @brief Pushes a given chunk of nodes from stack a to stack b.
+/// @param a Stack a (origin).
+/// @param b Stack b (destination).
+/// @param chunk_size Size of chunk.
+/// @param options Reference to selected flags and move count.
 void	push_chunks_to_b(t_stack *a, t_stack *b, int chunk_size,
 	t_options *options)
 {
@@ -52,23 +53,23 @@ void	push_chunks_to_b(t_stack *a, t_stack *b, int chunk_size,
 	{
 		if (a->top->index <= i)
 		{
-			pb(a, b, &options);
+			pb(a, b, options);
 			i++;
 		}
 		else if (a->top->index <= i + chunk_size)
 		{
-			pb(a, b, &options);
-			rb(b, &options, 0);
+			pb(a, b, options);
+			rb(b, options, 0);
 			i++;
 		}
 		else
-			ra(a, &options, 0);
+			ra(a, options, 0);
 	}
 }
 
-/// @brief Encuentra la posición del nodo con el índice máximo en la pila.
-/// @param stack Pila donde buscar.
-/// @return Índice del nodo máximo.
+/// @brief Finds largest integer value's position in a given stack.
+/// @param stack Stack to search.
+/// @return Index of largest node.
 int	get_max_position(t_stack *stack)
 {
 	int		max_val;
@@ -93,9 +94,10 @@ int	get_max_position(t_stack *stack)
 	return (max_pos);
 }
 
-/// @brief Devuelve todos los elementos de b a a ordenados de mayor a menor.
-/// @param a Pila que recibe los nodos.
-/// @param b Pila de la que parten los nodos.
+/// @brief Pushes nodes from stack a to b sorted descendingly.
+/// @param a Stack a (destination).
+/// @param b Stack b (origin).
+/// @param options Reference to selected flags and move count.
 void	push_back_to_a(t_stack *a, t_stack *b, t_options *options)
 {
 	int	max_pos;
@@ -106,21 +108,21 @@ void	push_back_to_a(t_stack *a, t_stack *b, t_options *options)
 		if (max_pos <= b->size / 2)
 		{
 			while (max_pos-- > 0)
-				rb(b, &options, 0);
+				rb(b, options, 0);
 		}
 		else
 		{
 			max_pos = b->size - max_pos;
 			while (max_pos-- > 0)
-				rrb(b, &options, 0);
+				rrb(b, options, 0);
 		}
-		pa(a, b, &options);
+		pa(a, b, options);
 	}
 }
 
-/// @brief Ordena la pila a.
-/// @param a  Pila a ordenar.
-/// @param b Pila auxiliar para ordenar la a.
+/// @brief Sorts stack with complexity O(n√n).
+/// @param a Stack to sort.
+/// @param options Reference to selected flags and move count.
 void	medium_sort(t_stack *a, t_options *options)
 {
 	t_stack	*b;
@@ -134,8 +136,8 @@ void	medium_sort(t_stack *a, t_options *options)
 		chunk_size = 15;
 	else
 		chunk_size = 35;
-	push_chunks_to_b(a, &b, chunk_size, &options);
-	push_back_to_a(a, &b, &options);
+	push_chunks_to_b(a, b, chunk_size, options);
+	push_back_to_a(a, b, options);
 	if (b->size == 0)
-		free_stack(&b);
+		free_stack(b);
 }

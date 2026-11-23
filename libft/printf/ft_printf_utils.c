@@ -12,9 +12,9 @@
 
 #include "ft_printf.h"
 
-int	ft_putchar(char c)
+int	ft_putchar(char c, int out)
 {
-	write(1, &c, 1);
+	write(out, &c, 1);
 	return (1);
 }
 
@@ -38,7 +38,7 @@ int	ft_count_digits(int n)
 	return (i);
 }
 
-int	ft_putnbr_count(int nb)
+int	ft_putnbr_count(int nb, int out)
 {
 	char	n;
 	int		len;
@@ -46,22 +46,22 @@ int	ft_putnbr_count(int nb)
 	len = ft_count_digits(nb);
 	if (nb == -2147483648)
 	{
-		write(1, "-2147483648", 11);
+		write(out, "-2147483648", 11);
 		return (11);
 	}
 	if (nb < 0)
 	{
-		write(1, "-", 1);
+		write(out, "-", 1);
 		nb = -nb;
 	}
 	if (nb >= 10)
-		ft_putnbr_count(nb / 10);
+		ft_putnbr_count(nb / 10, out);
 	n = (nb % 10) + '0';
-	write(1, &n, 1);
+	write(out, &n, 1);
 	return (len);
 }
 
-int	ft_putnbr_base_count(unsigned long long nbr, char *base)
+int	ft_putnbr_base_count(unsigned long long nbr, char *base, int out)
 {
 	int	base_len;
 	int	len;
@@ -71,7 +71,7 @@ int	ft_putnbr_base_count(unsigned long long nbr, char *base)
 	while (base[base_len])
 		base_len++;
 	if (nbr >= (unsigned long long)base_len)
-		len += ft_putnbr_base_count(nbr / base_len, base);
-	len += ft_putchar(base[nbr % base_len]);
+		len += ft_putnbr_base_count(nbr / base_len, base, out);
+	len += ft_putchar(base[nbr % base_len], out);
 	return (len);
 }

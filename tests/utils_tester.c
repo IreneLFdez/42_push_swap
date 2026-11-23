@@ -64,45 +64,56 @@ void	test_count_numbers(void)
 void	test_compute_disorder(void)
 {
 	int		arr_sorted[] = {1, 2, 3, 4, 5};
+	int		arr_sorted_o[] = {0, 1, 2, 3, 4};
 	int		arr_reverse[] = {5, 4, 3, 2, 1};
+	int		arr_reverse_o[] = {4, 3, 2, 1, 0};
 	int		arr_random[] = {3, 1, 5, 2, 4};
+	int		arr_random_o[] = {2, 0, 4, 1, 3};
 	int		arr_two[] = {2, 1};
+	int		arr_two_o[] = {1, 0};
 	int		arr_three[] = {3, 2, 1};
+	int		arr_three_o[] = {2, 1, 0};
 	float	result;
+
+	t_stack *stack_sorted = fill_stack(arr_sorted, arr_sorted_o, 5);
+	t_stack *stack_reverse = fill_stack(arr_reverse, arr_reverse_o, 5);
+	t_stack *stack_random = fill_stack(arr_random, arr_random_o, 5);
+	t_stack *stack_two = fill_stack(arr_two, arr_two_o, 5);
+	t_stack *stack_three = fill_stack(arr_three, arr_three_o, 5);
 
 	printf("\n========== TEST: compute_disorder ==========\n");
 
-	result = compute_disorder(arr_sorted, 5);
+	result = compute_disorder(stack_sorted, 5);
 	CHECK(result == 0.0f,
 		"Ordered array should have 0% disorder");
 
-	result = compute_disorder(arr_reverse, 5);
+	result = compute_disorder(stack_reverse, 5);
 	CHECK(result == 100.0f,
 		"Reverse ordered array should have 100% disorder");
 
-	result = compute_disorder(arr_random, 5);
+	result = compute_disorder(stack_random, 5);
 	CHECK(fabsf(result - 40.0f) < 0.01f,
 		"Random array should have 40% disorder");
 
-	result = compute_disorder(arr_three, 3);
+	result = compute_disorder(stack_three, 3);
 	CHECK(result == 100.0f,
 		"Three reversed numbers should have 100% disorder");
 
-	result = compute_disorder(arr_two, 2);
+	result = compute_disorder(stack_two, 2);
 	CHECK(result == 100.0f,
 		"Two reversed numbers should have 100% disorder");
 
 	printf("\nDisorder values:\n");
 	printf("Sorted array:   %.2f%%\n",
-		compute_disorder(arr_sorted, 5));
+		compute_disorder(stack_sorted, 5));
 	printf("Reverse array:  %.2f%%\n",
-		compute_disorder(arr_reverse, 5));
+		compute_disorder(stack_reverse, 5));
 	printf("Random array:   %.2f%%\n",
-		compute_disorder(arr_random, 5));
+		compute_disorder(stack_random, 5));
 	printf("Array of two:   %.2f%%\n",
-		compute_disorder(arr_two, 2));
+		compute_disorder(stack_two, 2));
 	printf("Array of three: %.2f%%\n",
-		compute_disorder(arr_three, 3));
+		compute_disorder(stack_three, 3));
 }
 
 /* ========================================= */

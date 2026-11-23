@@ -12,6 +12,9 @@
 
 #include "../../include/push_swap.h"
 
+/// @brief Finds maximum number of bits for a given index.
+/// @param index Decimal number.
+/// @return Number of bits for the given conversion of a decimal integer.
 int	get_num_bits(int index)
 {
 	int	bits;
@@ -24,6 +27,9 @@ int	get_num_bits(int index)
 	return (bits);
 }
 
+/// @brief Sorts stack with complexity O(n log n).
+/// @param a Stack to sort.
+/// @param options Reference to selected flags and move count.
 void	complex_sort(t_stack *a, t_options *options)
 {
 	t_stack	*b;

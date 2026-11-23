@@ -12,9 +12,9 @@
 
 #include "../../include/push_swap.h"
 
-/// @brief Mueve el primer nodo de una lista al inicio de otra.
-/// @param dest Puntero a la pila de destino.
-/// @param src Puntero a la pila de origen.
+/// @brief Pushes first node of one stack to the other.
+/// @param dest Pointer to destination stack.
+/// @param src Pointer to origin stack.
 void	push(t_stack *dest, t_stack *src)
 {
 	t_node	*to_move;
@@ -38,24 +38,24 @@ void	push(t_stack *dest, t_stack *src)
 	dest->size++;
 }
 
-/// @brief Mueve el primer nodo de b a a.
-/// @param a lista a.
-/// @param b lista b.
+/// @brief Pushes first node from stack b to stack a.
+/// @param a Stack a (receives node).
+/// @param b Stack b (pushes node).
+/// @param options Reference to selected flags and move count.
 void	pa(t_stack *a, t_stack *b, t_options *options)
 {
 	push(a, b);
-	if (options->bench == 0)
-		write(1, "pa\n", 3);
+	write(1, "pa\n", 3);
 	options->moves->pa++;
 }
 
-/// @brief Mueve el primer nodo de a a b.
-/// @param a lista a.
-/// @param b lista b.
+/// @brief Pushes first node from stack a to stack b.
+/// @param a Stack a (pushes node).
+/// @param b Stack b (receives node).
+/// @param options Reference to selected flags and move count.
 void	pb(t_stack *a, t_stack *b, t_options *options)
 {
 	push(b, a);
-	if (options->bench == 0)
-		write(1, "pb\n", 3);
+	write(1, "pb\n", 3);
 	options->moves->pb++;
 }

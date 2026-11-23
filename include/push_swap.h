@@ -15,7 +15,7 @@
 # define PUSH_SWAP_H
 
 // --- 2. System Headers ---
-# include <stdio.h>
+//# include <stdio.h>
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
@@ -82,91 +82,106 @@ typedef struct s_options
 // --- 4. Function Prototypes (Declarations) ---
 
 // === MAIN ===
-void	select_strategy(t_stack *stack_a, t_options *options, float disorder);
+void		select_strategy(t_stack *stack_a, t_options *options,
+				float disorder);
+void		free_all(t_stack *stack, t_options *options, int *original_arr,
+				int *sorted_arr);
+void		initialize_sorting(t_stack *stack, t_options *options, int *size);
 
 // === ERRORS ===
 
 // --- Error handler ---
-int		print_err(t_error err);
+int			print_err(t_error err);
+int			print_invalid_input(char *s);
+int			check_duplicates(int *nums, int size);
 
 // === OPERATIONS ===
 
 // --- Push ---
-void	push(t_stack *dest, t_stack *src);
-void	pa(t_stack *a, t_stack *b, t_options *options);
-void	pb(t_stack *a, t_stack *b, t_options *options);
+void		push(t_stack *dest, t_stack *src);
+void		pa(t_stack *a, t_stack *b, t_options *options);
+void		pb(t_stack *a, t_stack *b, t_options *options);
 
 // --- Swap ---
-void	swap(t_stack *stack);
-void	sa(t_stack *a, t_options *options, int is_ss);
-void	sb(t_stack *b, t_options *options, int is_ss);
-void	ss(t_stack *a, t_stack *b, t_options *options);
+void		swap(t_stack *stack);
+void		sa(t_stack *a, t_options *options, int is_ss);
+void		sb(t_stack *b, t_options *options, int is_ss);
+void		ss(t_stack *a, t_stack *b, t_options *options);
 
 // --- Rotate ---
-void	rotate(t_stack *stack);
-void	ra(t_stack *a, t_options *options, int is_rr);
-void	rb(t_stack *b, t_options *options, int is_rr);
-void	rr(t_stack *a, t_stack *b, t_options *options);
+void		rotate(t_stack *stack);
+void		ra(t_stack *a, t_options *options, int is_rr);
+void		rb(t_stack *b, t_options *options, int is_rr);
+void		rr(t_stack *a, t_stack *b, t_options *options);
 
 // --- Reverse rotate ---
-void	reverse_rotate(t_stack *stack);
-void	rra(t_stack *a, t_options *options, int is_rrr);
-void	rrb(t_stack *b, t_options *options, int is_rrr);
-void	rrr(t_stack *a, t_stack *b, t_options *options);
+void		reverse_rotate(t_stack *stack);
+void		rra(t_stack *a, t_options *options, int is_rrr);
+void		rrb(t_stack *b, t_options *options, int is_rrr);
+void		rrr(t_stack *a, t_stack *b, t_options *options);
 
 // === PARSER ===
 
 // --- Parser ---
-int		is_flag(char *s);
-int		parse_flags(char **argv, t_options *options);
-int		find_index(int value, int *sorted_arr);
-int		*parse_numbers(char **argv, int index, t_error *err, int *size);
+int			is_flag(char *s);
+int			parse_flags(char **argv, t_options *options);
+int			find_index(int value, int *sorted_arr, int size);
+int			*parse_numbers(char **argv, int index, t_error *err, int *size);
+int			*parser(char **argv, t_options *options, t_error *err, int *size);
 
 // === SORTING ===
 
 // --- Simple sort ---
-int		get_min_position(t_stack *a);
-void	sort_three(t_stack *a, t_options *options);
-void	move_min_to_top(t_stack *a, t_options *options);
-void	simple_sort(t_stack *a, t_options *options);
+int			get_min_position(t_stack *a);
+void		sort_three(t_stack *a, t_options *options);
+void		move_min_to_top(t_stack *a, t_options *options);
+void		simple_sort(t_stack *a, t_options *options);
 
 // --- Medium sort ---
-void	assign_indexes(t_stack *a);
-void	push_chunks_to_b(t_stack *a, t_stack *b, int chunk_size,
-			t_options *options);
-int		get_max_position(t_stack *stack);
-void	push_back_to_a(t_stack *a, t_stack *b, t_options *options);
-void	medium_sort(t_stack *a, t_options *options);
+void		assign_indexes(t_stack *a);
+void		push_chunks_to_b(t_stack *a, t_stack *b, int chunk_size,
+				t_options *options);
+int			get_max_position(t_stack *stack);
+void		push_back_to_a(t_stack *a, t_stack *b, t_options *options);
+void		medium_sort(t_stack *a, t_options *options);
 
 // --- Complex sort ---
-int		get_num_bits(int index);
-void	complex_sort(t_stack *a, t_options *options);
+int			get_num_bits(int index);
+void		complex_sort(t_stack *a, t_options *options);
 
 // === UTILS ===
 
 // --- Bench ---
-void	print_bench(float disorder, t_options *options);
-char	*print_strategy(t_options *options);
-char	*print_complexity(t_options *options, float disorder);
-char	*print_adaptive(float disorder);
-int		total_moves(t_moves *moves);
+void		print_bench(float disorder, t_options *options);
+char		*print_strategy(t_options *options);
+char		*print_complexity(t_options *options, float disorder);
+char		*print_adaptive(float disorder);
+int			total_moves(t_moves *moves);
 
 // --- Clean ---
-void	free_split(char **split);
-void	*free_node(t_node *node);
-void	*free_stack(t_stack *stack);
+void		free_split(char **split);
+void		*free_node(t_node *node);
+void		*free_stack(t_stack *stack);
+void		*free_options(t_options *options);
+void		*free_moves(t_moves *moves);
+
+// --- Options ---
+t_moves		*initialize_moves(void);
+t_options	*initialize_options(void);
 
 // --- Stack ---
-t_stack	*initialize_stack(void);
-t_node	*initialize_node(int value, int index);
-t_stack	*fill_stack(int *original, int *sorted, int size);
-t_stack	*link_nodes(t_stack *stack, int *original, int *sorted, int size);
+int			is_sorted(t_stack *stack);
+t_stack		*initialize_stack(void);
+t_node		*initialize_node(int value, int index);
+t_stack		*fill_stack(int *original, int *sorted, int size);
+t_stack		*link_nodes(t_stack *stack, int *original, int *sorted, int size);
 
 // --- Utils ---
-int		*list_to_array(t_stack *stack);
-int		count_numbers(char **argv, int index);
-int		check_duplicates(int *nums, int size);
-int		*sort_array(int *nums, int size);
-float	compute_disorder(int *arr, int size);
+int			*list_to_array(t_stack *stack);
+int			count_numbers(char **argv, int index);
+int			*sort_array(int *nums, int size);
+double		compute_disorder(t_stack *stack, int size);
+
+// --- Utils sorting ---
 
 #endif

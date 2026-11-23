@@ -23,15 +23,15 @@ void	print_bench(float disorder, t_options *options)
 	total_ops = total_moves(moves);
 	strategy = print_strategy(options);
 	complexity = print_complexity(options, disorder);
-	ft_printf("[bench] disorder:\t%f%%\n", disorder);
-	ft_printf("[bench] strategy:\t%s / %s\n", strategy, complexity);
-	ft_printf("[bench] total_ops:\t%d\n", total_ops);
-	ft_printf("[bench] sa:\t%d sb:\t%d ss:\t%d",
+	ft_printf_err("[bench] disorder:\t%f%%\n", disorder);
+	ft_printf_err("[bench] strategy:\t%s / %s\n", strategy, complexity);
+	ft_printf_err("[bench] total_ops:\t%d\n", total_ops);
+	ft_printf_err("[bench] sa:\t%d sb:\t%d ss:\t%d",
 		moves->sa, moves->sb, moves->ss);
-	ft_printf(" pa:\t%d pb:\t%d\n", moves->pa, moves->pb);
-	ft_printf("[bench] ra:\t%d rb:\t%d rr:\t%d",
+	ft_printf_err(" pa:\t%d pb:\t%d\n", moves->pa, moves->pb);
+	ft_printf_err("[bench] ra:\t%d rb:\t%d rr:\t%d",
 		moves->ra, moves->rb, moves->rr);
-	ft_printf(" rra:\t%d rrb:\t%d rrr:\t%d\n",
+	ft_printf_err(" rra:\t%d rrb:\t%d rrr:\t%d\n",
 		moves->rra, moves->rrb, moves->rrr);
 }
 
@@ -53,7 +53,7 @@ char	*print_complexity(t_options *options, float disorder)
 	if (options->strategy == STRATEGY_ADAPTIVE)
 		return (print_adaptive(disorder));
 	if (options->strategy == STRATEGY_SIMPLE)
-		return ("O(n2)");
+		return ("O(n^2)");
 	if (options->strategy == STRATEGY_MEDIUM)
 		return ("O(n√n)");
 	if (options->strategy == STRATEGY_COMPLEX)

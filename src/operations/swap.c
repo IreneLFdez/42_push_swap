@@ -12,9 +12,8 @@
 
 #include "../../include/push_swap.h"
 
-/// @brief función principal swap. Intercambia los dos primeros
-///			nodos de una pila.
-/// @param stack pila cuyos nodos intercambia.
+/// @brief Swaps first two nodes of a given stack.
+/// @param stack Stack to swap nodes.
 void	swap(t_stack *stack)
 {
 	t_node	*first;
@@ -35,39 +34,42 @@ void	swap(t_stack *stack)
 	stack->top = second;
 }
 
-/// @brief Wrapper para la pila a.
-/// @sa swap();
-/// @param a Puntero a la pila a que se desea modificar.
+/// @brief Swaps first two nodes of stack a.
+/// @param a Pointer to stack a.
+/// @param options Reference to selected flags and move count.
+/// @param is_ss Flag for when operation is called from ss function.
 void	sa(t_stack *a, t_options *options, int is_ss)
 {
 	swap(a);
-	if (options->bench == 0)
-		write(1, "sa\n", 3);
 	if (!is_ss)
+	{
+		write(1, "sa\n", 3);
 		options->moves->sa++;
+	}
 }
 
-/// @brief Wrapper para la pila b.
-/// @sa swap();
-/// @param b Puntero a la pila b que se desea modificar.
+/// @brief Swaps first two nodes of stack b.
+/// @param b Pointer to stack b.
+/// @param options Reference to selected flags and move count.
+/// @param is_ss Flag for when operation is called from ss function.
 void	sb(t_stack *b, t_options *options, int is_ss)
 {
 	swap(b);
-	if (options->bench == 0)
-		write(1, "sb\n", 3);
 	if (!is_ss)
+	{
+		write(1, "sb\n", 3);
 		options->moves->sb++;
+	}
 }
 
-/// @brief Intercambia los dos primeros nodos de dos pilas.
-/// @param a Primera pila cuyos nodos se intercambian.
-/// @param b Segunda pila cuyos nodos se intercambian.
+/// @brief Swaps first two nodes of both stacks.
+/// @param a Stack a.
+/// @param b Stack b.
+/// @param options Reference to selected flags and move count.
 void	ss(t_stack *a, t_stack *b, t_options *options)
 {
-	if (options->bench == 0)
-		options->bench = 1;
-	sa(a, &options, 1);
-	sb(b, &options, 1);
+	sa(a, options, 1);
+	sb(b, options, 1);
 	write(1, "ss\n", 3);
 	options->moves->ss++;
 }

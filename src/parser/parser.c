@@ -71,12 +71,12 @@ int	parse_flags(char **argv, t_options *options)
 /// @param sorted_arr Array of sorted integers to search.
 /// @param size Size of array.
 /// @return Index of value in sorted array or -1 if not found.
-int	find_index(int value, int *sorted_arr)
+int	find_index(int value, int *sorted_arr, int size)
 {
 	int	i;
 
 	i = 0;
-	while (sorted_arr[i])
+	while (i < size)
 	{
 		if (sorted_arr[i] == value)
 			return (i);
@@ -118,4 +118,30 @@ int	*parse_numbers(char **argv, int index, t_error *err, int *size)
 		index++;
 	}
 	return (arr_nums);
+}
+
+/// @brief Parses array of numbers and validates flags.
+/// @param argv Parameters passed to program (flags and integers).
+/// @param options Struct that stores flags information.
+/// @param err Error type (by reference).
+/// @param size Size of array (by reference).
+/// @return Array of integers or NULL on error.
+int	*parser(char **argv, t_options *options, t_error *err, int *size)
+{
+	int	index;
+	int	*original_arr;
+
+	index = parse_flags(argv, options);
+	if (index < 0)
+	{
+		*err = ERR_INVALID_FLAG;
+		return (NULL);
+	}
+	original_arr = parse_numbers(argv, index, err, size);
+	if (*err >= 0)
+		return (original_arr);
+	*err = check_duplicates(original_arr, *size);
+	if (*err >= 0)
+		return (original_arr);
+	return (NULL);
 }
