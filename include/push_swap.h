@@ -6,7 +6,7 @@
 /*   By: ilopez-f <ilopez-f@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:06:59 by helemart          #+#    #+#             */
-/*   Updated: 2026/11/17 13:22:36 by ilopez-f         ###   ########.fr       */
+/*   Updated: 2026/11/24 19:26:14 by ilopez-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,7 @@ typedef enum e_error
 	SUCCESS = 0,
 	ERR_INVALID_INPUT = -1,
 	ERR_MEMORY = -2,
-	ERR_DUPLICATE = -3,
-	ERR_NO_NUMBERS = -4,
-	ERR_INVALID_FLAG = -5
+	ERR_PARSING = -3,
 }	t_error;
 
 typedef enum e_strategy
@@ -86,14 +84,15 @@ void		select_strategy(t_stack *stack_a, t_options *options,
 				float disorder);
 void		free_all(t_stack *stack, t_options *options, int *original_arr,
 				int *sorted_arr);
-void		initialize_sorting(t_stack *stack, t_options *options, int *size);
+void		start_sorting(t_stack *stack, t_options *options, int *size);
 
 // === ERRORS ===
 
 // --- Error handler ---
-int			print_err(t_error err);
+int			print_err(t_error err, char *s);
 int			print_invalid_input(char *s);
 int			check_duplicates(int *nums, int size);
+int			is_numeric(char *s);
 
 // === OPERATIONS ===
 
@@ -126,8 +125,8 @@ void		rrr(t_stack *a, t_stack *b, t_options *options);
 int			is_flag(char *s);
 int			parse_flags(char **argv, t_options *options);
 int			find_index(int value, int *sorted_arr, int size);
-int			*parse_numbers(char **argv, int index, t_error *err, int *size);
-int			*parser(char **argv, t_options *options, t_error *err, int *size);
+int			*parse_numbers(char **argv, int index, int *size);
+int			*parser(char **argv, t_options *options, int *size);
 
 // === SORTING ===
 
@@ -146,7 +145,7 @@ void		push_back_to_a(t_stack *a, t_stack *b, t_options *options);
 void		medium_sort(t_stack *a, t_options *options);
 
 // --- Complex sort ---
-int			get_num_bits(int index);
+int			get_num_bits(t_stack *a);
 void		complex_sort(t_stack *a, t_options *options);
 
 // === UTILS ===
@@ -170,18 +169,16 @@ t_moves		*initialize_moves(void);
 t_options	*initialize_options(void);
 
 // --- Stack ---
-int			is_sorted(t_stack *stack);
 t_stack		*initialize_stack(void);
 t_node		*initialize_node(int value, int index);
 t_stack		*fill_stack(int *original, int *sorted, int size);
 t_stack		*link_nodes(t_stack *stack, int *original, int *sorted, int size);
 
 // --- Utils ---
+int			is_sorted(t_stack *stack);
 int			*list_to_array(t_stack *stack);
 int			count_numbers(char **argv, int index);
 int			*sort_array(int *nums, int size);
 double		compute_disorder(t_stack *stack, int size);
-
-// --- Utils sorting ---
 
 #endif

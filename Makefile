@@ -2,6 +2,7 @@ NAME		:= push_swap
 
 CC			:= cc
 CFLAGS		:= -Wall -Wextra -Werror
+G			:= -g
 INCLUDES	:= -Iinclude -Ilibft
 
 LIBFT		:= libft/libft.a
@@ -34,7 +35,7 @@ $(NAME) : $(OBJS) $(LIBFT)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c include/push_swap.h libft/libft.h
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	$(CC) $(CFLAGS) $(G) $(INCLUDES) -c $< -o $@
 
 $(LIBFT):
 	make -C libft

@@ -166,12 +166,8 @@ The exit code can be viewed with the bash command `echo $?` after executing the 
 | 	:---:		| :---		| :---			|
 | 0				| SUCCESS	| Expected exit code. All worked correctly.	|
 | 1				| ERR_INVALID_INPUT	| Missing or invalid parameters when executing the program.	|
-| 2				| ERR_MEMORY	| There was an error when allocating memory for the stack.	|
-| 3				| ERR_DUPLICATE	| Duplicate numbers found in array of integers.	|
-| 4				| ERR_NO_NUMBERS	| Array of integers contains something that is not a decimal number.	|
-| 5				| ERR_INVALID_FLAG	| Flag was misspelled or is incorrect. *	|
-
-\* Flags are expected in a specific order. Altering this order will be considered an error and will return exit code 5 on stderr.
+| 2				| ERR_MEMORY	| There was an error when allocating memory for the stack or the arrays.	|
+| 3				| ERR_PARSING	| Error when parsing arguments: Duplicate numbers were found in array of integers. Array of integers contains something that is not a decimal number. Flag was misspelled or is incorrect.	|
 
 ### Instructions
 
@@ -197,10 +193,9 @@ Pending tasks:
 
 #### SUCCESS
 
-##### Error handling
+##### Error handling (parsing)
 
-- `./push_swap` -> OK, returns program name and stops execution with exit code 1 (ERR_INVALID_INPUT).
-- `./push_swap 1 2 3 3` -> OK, returns "Error\n" and exit code 3 (ERR_DUPLICATE).
+OK
 
 ##### Program execution
 
@@ -212,17 +207,8 @@ Pending tasks:
 
 #### FAIL
 
-##### Error handling
-
-- `./push_swap hello` -> KO, returns "Error\n" BUT exit code is 0, not 4 (ERR_NO_NUMBERS).
-- `./push_swap --brench`-> KO, returns "Error\n" BUT exit code is 0, not 5 (ERR_INVALID_FLAG).
-- `./push_swap 0 1 2 3 4 5 6 7 8 9 10 --bench` -> KO, returns "Error\n" BUT exit code is 3 (ERR_DUPLICATE), not 4 (ERR_NO_NUMBERS).
-
 ##### Program execution
 
-- ` % ./push_swap --bench 0 1 2 3`-> KO. Makes two moves, but array is already sorted.
-- ...
-- `/push_swap 0 1 2 3 4 5 6 7 8 9 10` -> KO. Disorder metric OK, Strategy Adaptive (On2) OK, BUT prints 16 moves (8 pb and 8 pa) for a sorted array.
 - `./push_swap 3 2 1`-> KO. Makes 11 moves, but the program should choose a --simple strategy (2 moves).
 - `./push_swap --medium 3 2 1` -> KO. Makes 9 moves, but the program should force "sort-three" strategy.
 - `./push_swap --complex 3 2 1 `-> KO. Makes 11 moves, but the program should force "sort-three" strategy.

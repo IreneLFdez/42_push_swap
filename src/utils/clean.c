@@ -62,6 +62,7 @@ void	*free_options(t_options *options)
 	options->bench = 0;
 	options->strategy = 0;
 	free_moves(options->moves);
+	free(options);
 	return (NULL);
 }
 

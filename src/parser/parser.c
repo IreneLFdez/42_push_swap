@@ -42,25 +42,26 @@ int	parse_flags(char **argv, t_options *options)
 {
 	int	flag;
 	int	index;
+	int	dup_flag;
 
 	index = 1;
-	options->bench = 0;
-	options->strategy = STRATEGY_ADAPTIVE;
+	dup_flag = 0;
 	while (argv[index] && index < 3)
 	{
 		flag = is_flag(argv[index]);
 		if (flag == 5)
 			break ;
+		if (flag == 4 && options->bench == 1)
+			return (ERR_PARSING);
 		if (flag == 4)
-		{
-			if (options->bench == 1)
-				return (ERR_INVALID_INPUT);
 			options->bench = 1;
-		}
-		else if (flag >= 0 && flag <= 3)
+		else if (flag >= 0 && flag <= 3 && dup_flag == 0)
+		{
 			options->strategy = flag;
+			dup_flag = 1;
+		}
 		else
-			return (ERR_INVALID_INPUT);
+			return (ERR_PARSING);
 		index++;
 	}
 	return (index);
@@ -88,10 +89,9 @@ int	find_index(int value, int *sorted_arr, int size)
 /// @brief Parses numbers from multiple parameters to array of integers.
 /// @param argv Parameters passed to program.
 /// @param index Index where array starts (skip flags).
-/// @param err Error type (by reference).
 /// @param size Size of array (by reference).
 /// @return Index of value in sorted array or -1 if not found.
-int	*parse_numbers(char **argv, int index, t_error *err, int *size)
+int	*parse_numbers(char **argv, int index, int *size)
 {
 	int		i;
 	int		j;
@@ -101,16 +101,15 @@ int	*parse_numbers(char **argv, int index, t_error *err, int *size)
 	i = 0;
 	*size = count_numbers(argv, index);
 	arr_nums = (int *) malloc ((*size) * sizeof(int));
-	if (!arr_nums)
-		return (*err = ERR_MEMORY, NULL);
+	if (*size == 0 || !arr_nums)
+		return (NULL);
 	while (argv[index])
 	{
+		if (!argv[index] || !is_numeric(argv[index]))
+			return (free(arr_nums), NULL);
 		split = ft_split(argv[index], ' ');
 		if (!split)
-		{
-			*err = ERR_MEMORY;
 			return (free(arr_nums), NULL);
-		}
 		j = 0;
 		while (split[j])
 			arr_nums[i++] = ft_atoi(split[j++]);
@@ -123,25 +122,22 @@ int	*parse_numbers(char **argv, int index, t_error *err, int *size)
 /// @brief Parses array of numbers and validates flags.
 /// @param argv Parameters passed to program (flags and integers).
 /// @param options Struct that stores flags information.
-/// @param err Error type (by reference).
 /// @param size Size of array (by reference).
 /// @return Array of integers or NULL on error.
-int	*parser(char **argv, t_options *options, t_error *err, int *size)
+int	*parser(char **argv, t_options *options, int *size)
 {
 	int	index;
 	int	*original_arr;
 
-	index = parse_flags(argv, options);
-	if (index < 0)
-	{
-		*err = ERR_INVALID_FLAG;
+	if (!options || !argv || !*argv)
 		return (NULL);
-	}
-	original_arr = parse_numbers(argv, index, err, size);
-	if (*err >= 0)
-		return (original_arr);
-	*err = check_duplicates(original_arr, *size);
-	if (*err >= 0)
-		return (original_arr);
-	return (NULL);
+	index = parse_flags(argv, options);
+	if (index < 1)
+		return (NULL);
+	original_arr = parse_numbers(argv, index, size);
+	if (!original_arr)
+		return (NULL);
+	if (check_duplicates(original_arr, *size))
+		return (NULL);
+	return (original_arr);
 }

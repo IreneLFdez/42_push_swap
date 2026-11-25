@@ -12,25 +12,6 @@
 
 #include "../../include/push_swap.h"
 
-int		is_sorted(t_stack *stack)
-{
-	int		i;
-	t_node	*node;
-
-	if (!stack || stack->size == 1)
-		return (1);
-	i = 0;
-	node = stack->top;
-	while (i < stack->size)
-	{
-		if (node->index != i)
-			return (0);
-		i++;
-		node = node->next;
-	}
-	return (1);
-}
-
 t_stack	*initialize_stack(void)
 {
 	t_stack	*stack;

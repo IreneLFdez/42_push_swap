@@ -187,7 +187,7 @@ int	main(int argc, char **argv)
 	{
 		ft_printf("[DEBUG] Invalid flags detected\n");
 		debug_print_error("parse_flags()", err);
-		return (print_err(err));
+		return (print_err(err, NULL));
 	}
 
 	/* =========================================
@@ -199,7 +199,7 @@ int	main(int argc, char **argv)
 	ft_printf("[DEBUG] Calling parse_numbers()\n");
 	ft_printf("[DEBUG] Starting index: %d\n", index);
 
-	original_arr = parse_numbers(argv, index, &err, &size);
+	original_arr = parse_numbers(argv, index, &size);
 
 	ft_printf("[DEBUG] Parsed size: %d\n", size);
 
@@ -208,7 +208,7 @@ int	main(int argc, char **argv)
 	if (err < 0)
 	{
 		ft_printf("[DEBUG] Number parsing failed\n");
-		return (print_err(err));
+		return (print_err(err, NULL));
 	}
 
 	debug_print_array("ORIGINAL ARRAY", original_arr, size);
@@ -229,7 +229,7 @@ int	main(int argc, char **argv)
 	{
 		ft_printf("[DEBUG] Duplicate values detected\n");
 		debug_print_error("check_duplicates()", err);
-		return (print_err(err));
+		return (print_err(err, NULL));
 	}
 
 	ft_printf("[DEBUG] No duplicates detected\n");
@@ -247,7 +247,7 @@ int	main(int argc, char **argv)
 	if (!sorted_arr)
 	{
 		ft_printf("[DEBUG] ERROR: sorted_arr is NULL\n");
-		return (print_err(ERR_MEMORY));
+		return (print_err(ERR_MEMORY, NULL));
 	}
 
 	debug_print_array("SORTED ARRAY", sorted_arr, size);
@@ -270,7 +270,7 @@ int	main(int argc, char **argv)
 	if (!stack_a)
 	{
 		ft_printf("[DEBUG] ERROR: Failed to allocate stack A\n");
-		return (print_err(ERR_MEMORY));
+		return (print_err(ERR_MEMORY, NULL));
 	}
 
 	debug_print_stack("STACK A AFTER INITIALIZATION", stack_a);

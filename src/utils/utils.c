@@ -12,6 +12,28 @@
 
 #include "../../include/push_swap.h"
 
+/// @brief Checks if the values in the stack are already sorted.
+/// @param stack Struct from which to extract each node's value and index.
+/// @return 1 if stack is sorted, 0 if not.
+int	is_sorted(t_stack *stack)
+{
+	int		i;
+	t_node	*node;
+
+	if (!stack || stack->size == 1)
+		return (1);
+	i = 0;
+	node = stack->top;
+	while (i < stack->size)
+	{
+		if (node->index != i)
+			return (0);
+		i++;
+		node = node->next;
+	}
+	return (1);
+}
+
 /// @brief Converts values in stack into array of integers.
 /// @param stack Stack struct from which to extract each node's value.
 /// @return Array of integer values from stack.
@@ -22,7 +44,7 @@ int	*list_to_array(t_stack *stack)
 	t_node	*current_node;
 
 	if (!stack || stack->size <= 0)
-        return (NULL);
+		return (NULL);
 	i = 0;
 	list_to_array = (int *) malloc ((stack->size) * sizeof(int));
 	if (!list_to_array)
@@ -133,5 +155,5 @@ double	compute_disorder(t_stack *stack, int size)
 		}
 		i++;
 	}
-	return (((double)mistakes / (double)total_pairs) * 100.00);
+	return (free(arr), ((double)mistakes / (double)total_pairs) * 100.00);
 }

@@ -15,9 +15,12 @@
 /// @brief Prints out error in terminal and returns error number.
 /// @param err t_error enum for error types.
 /// @return Integer unsigned value of error.
-int	print_err(t_error err)
+int	print_err(t_error err, char *s)
 {
-	write(2, "Error\n", 6);
+	if (err == ERR_INVALID_INPUT)
+		print_invalid_input(s);
+	else
+		write(2, "Error\n", 6);
 	return (-err);
 }
 
@@ -53,10 +56,29 @@ int	check_duplicates(int *nums, int size)
 		while (j < i)
 		{
 			if (nums[i] == nums[j])
-				return (ERR_DUPLICATE);
+				return (ERR_PARSING);
 			j++;
 		}
 		i++;
 	}
 	return (SUCCESS);
+}
+
+/// @brief Checks if string contains only digits.
+/// @param s String to check.
+/// @return 1 if chars in the string are either digit or space, 0 if not.
+int	is_numeric(char *s)
+{
+	int	i;
+
+	i = 0;
+	if (!s || !s[0])
+		return (0);
+	while (s[i])
+	{
+		if (!ft_isdigit(s[i]) && s[i] != ' ')
+			return (0);
+		i++;
+	}
+	return (1);
 }
