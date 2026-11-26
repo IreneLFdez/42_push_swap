@@ -142,7 +142,7 @@ double	compute_disorder(t_stack *stack, int size)
 	total_pairs = 0;
 	i = 0;
 	if (size == 1)
-		return (0);
+		return (free(arr), 0);
 	while (i < size)
 	{
 		j = i + 1;
@@ -155,5 +155,5 @@ double	compute_disorder(t_stack *stack, int size)
 		}
 		i++;
 	}
-	return (free(arr), ((double)mistakes / (double)total_pairs) * 100.00);
+	return (free(arr), ((double)mistakes / (double)total_pairs));
 }

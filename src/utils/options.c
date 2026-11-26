@@ -12,6 +12,8 @@
 
 #include "../../include/push_swap.h"
 
+/// @brief Initializes moves struct
+/// @return Initialized struct of t_moves
 t_moves	*initialize_moves(void)
 {
 	t_moves	*moves;
@@ -33,6 +35,8 @@ t_moves	*initialize_moves(void)
 	return (moves);
 }
 
+/// @brief Initializes options struct
+/// @return Initialized struct of t_options
 t_options	*initialize_options(void)
 {
 	t_options	*options;

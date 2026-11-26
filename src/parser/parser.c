@@ -29,7 +29,7 @@ int	is_flag(char *s)
 		return (3);
 	if (ft_strncmp(s, "--bench", 8) == 0)
 		return (4);
-	if (ft_isdigit(s[0]))
+	if (is_numeric(s))
 		return (5);
 	return (-1);
 }
@@ -102,15 +102,15 @@ int	*parse_numbers(char **argv, int index, int *size)
 	*size = count_numbers(argv, index);
 	arr_nums = (int *) malloc ((*size) * sizeof(int));
 	if (*size == 0 || !arr_nums)
-		return (NULL);
+		return (free(arr_nums), NULL);
 	while (argv[index])
 	{
-		if (!argv[index] || !is_numeric(argv[index]))
-			return (free(arr_nums), NULL);
 		split = ft_split(argv[index], ' ');
 		if (!split)
 			return (free(arr_nums), NULL);
 		j = 0;
+		if (!is_numeric_arr(split))
+			return (free(arr_nums), free(split), NULL);
 		while (split[j])
 			arr_nums[i++] = ft_atoi(split[j++]);
 		free_split(split);
@@ -138,6 +138,6 @@ int	*parser(char **argv, t_options *options, int *size)
 	if (!original_arr)
 		return (NULL);
 	if (check_duplicates(original_arr, *size))
-		return (NULL);
+		return (free(original_arr), NULL);
 	return (original_arr);
 }

@@ -12,7 +12,8 @@
 
 #include "../../include/push_swap.h"
 
-/// @brief Calculates the number of bits needed to represent the largest index in stack a.
+/// @brief Calculates the number of bits needed to represent the largest
+///			index in stack a.
 /// @param a Stack to inspect.
 /// @return Required bit width for binary radix passes.
 int	get_num_bits(t_stack *a)
@@ -35,10 +36,12 @@ int	get_num_bits(t_stack *a)
 	return (bits);
 }
 
-/// @brief Performs a single binary radix pass on stack a at a given bit position.
+/// @brief Performs a single binary radix pass on stack a
+///			at a given bit position.
 /// @param a Source stack to filter and rotate.
 /// @param b Auxiliary stack receiving elements with a 0 bit at `bit`.
-/// @param bit Zero-based bit index being evaluated (from least to most significant).
+/// @param bit Zero-based bit index being evaluated
+///			(from least to most significant).
 /// @param options Reference to selected flags and move counter.
 void	sort_bits(t_stack *a, t_stack *b, int bit, t_options *options)
 {
@@ -61,7 +64,8 @@ void	sort_bits(t_stack *a, t_stack *b, int bit, t_options *options)
 		pa(a, b, options);
 }
 
-/// @brief Sorts stack a using a binary radix sort algorithm based on node indices.
+/// @brief Sorts stack a using a binary radix sort algorithm
+///			based on node indices.
 /// @param a Stack to sort.
 /// @param options Reference to selected flags and move counter.
 void	complex_sort(t_stack *a, t_options *options)

@@ -68,14 +68,14 @@ int	ft_putfloat_count(double num, int out)
 	}
 	integer_part = (long long)num;
 	fraction_part = num - (double)integer_part;
-	fractional_digits = (long long)(fraction_part * 10.0 + 0.5);
-	if (fractional_digits >= 10)
+	fractional_digits = (long long)(fraction_part * 100.0 + 0.5);
+	if (fractional_digits >= 100)
 	{
 		integer_part += 1;
 		fractional_digits = 0;
 	}
 	character_count += ft_putnbr_base_count(integer_part, "0123456789", out);
 	character_count += ft_putchar('.', out);
-	character_count += ft_putfraction(fractional_digits, 10, out);
+	character_count += ft_putfraction(fractional_digits, 100, out);
 	return (character_count);
 }

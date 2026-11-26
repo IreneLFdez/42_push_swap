@@ -12,6 +12,8 @@
 
 #include "../../include/push_swap.h"
 
+/// @brief Frees an array of several strings.
+/// @param split Array of strings to free.
 void	free_split(char **split)
 {
 	int	i;
@@ -25,6 +27,9 @@ void	free_split(char **split)
 	free(split);
 }
 
+/// @brief Frees a node struct.
+/// @param node Node to free.
+/// @return NULL
 void	*free_node(t_node *node)
 {
 	if (!node)
@@ -37,6 +42,9 @@ void	*free_node(t_node *node)
 	return (NULL);
 }
 
+/// @brief Frees a stack struct.
+/// @param stack Stack to free.
+/// @return NULL
 void	*free_stack(t_stack *stack)
 {
 	t_node	*current;
@@ -55,6 +63,9 @@ void	*free_stack(t_stack *stack)
 	return (NULL);
 }
 
+/// @brief Frees the options struct.
+/// @param options Struct to free.
+/// @return NULL
 void	*free_options(t_options *options)
 {
 	if (!options)
@@ -66,6 +77,9 @@ void	*free_options(t_options *options)
 	return (NULL);
 }
 
+/// @brief Frees a moves struct.
+/// @param moves Struct to free.
+/// @return NULL
 void	*free_moves(t_moves *moves)
 {
 	if (!moves)

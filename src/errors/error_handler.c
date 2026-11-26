@@ -64,21 +64,34 @@ int	check_duplicates(int *nums, int size)
 	return (SUCCESS);
 }
 
+int	is_numeric(char *s)
+{
+	int	j;
+
+	j = 0;
+	while (s[j])
+	{
+		if (s[j] == '+' || s[j] == '-')
+			j++;
+		if (!ft_isdigit(s[j]))
+			return (0);
+		j++;
+	}
+	return (1);
+}
+
 /// @brief Checks if string contains only digits.
 /// @param s String to check.
-/// @return 1 if chars in the string are either digit or space, 0 if not.
-int	is_numeric(char *s)
+/// @return 1 if strings are either signed integers or space, 0 if not.
+int	is_numeric_arr(char **s)
 {
 	int	i;
 
-	i = 0;
-	if (!s || !s[0])
+	if (!s || !*s)
 		return (0);
+	i = 0;
 	while (s[i])
-	{
-		if (!ft_isdigit(s[i]) && s[i] != ' ')
+		if (!is_numeric(s[i++]))
 			return (0);
-		i++;
-	}
 	return (1);
 }

@@ -43,6 +43,9 @@ The program is divided into several folders that help maintain a cohesion with t
 9. Check if benchmark was selected
 10. Free memory
 
+
+#### Main logic
+
 ```c
 int	main(int argc, char **argv)
 {
@@ -50,10 +53,10 @@ int	main(int argc, char **argv)
 	int			*original_arr;
 	int			*sorted_arr;
 	int			size;
+	double		disorder;
+	t_error		err;
 	t_stack		*stack_a;
 	t_options	*options;
-	t_error		err;
-	double		disorder;
 
 	/* =========================================
 	   0. INITIALIZATION
@@ -142,6 +145,9 @@ int	main(int argc, char **argv)
 	free_stack(stack_a);
 	stack_a = NULL;
 
+	free_options(options);
+	options = NULL;
+
 	free(original_arr);
 	original_arr = NULL;
 
@@ -167,73 +173,80 @@ The exit code can be viewed with the bash command `echo $?` after executing the 
 | 0				| SUCCESS	| Expected exit code. All worked correctly.	|
 | 1				| ERR_INVALID_INPUT	| Missing or invalid parameters when executing the program.	|
 | 2				| ERR_MEMORY	| There was an error when allocating memory for the stack or the arrays.	|
-| 3				| ERR_PARSING	| Error when parsing arguments: Duplicate numbers were found in array of integers. Array of integers contains something that is not a decimal number. Flag was misspelled or is incorrect.	|
+| 3				| ERR_PARSING	| Error when parsing arguments: Duplicate numbers were found in array of integers. Array of integers contains something that is not a decimal number. Flag is misspelled or is incorrect.	|
 
 ### Instructions
 
 Information about compilation, installation, and/or execution.
 
+#### Compilation
+
+The project uses a Makefile to automate the compilation process. It compiles all source files, manages object files, and links the external Libft library to generate the final executable.
+
+The Makefile uses the following configuration:
+
+- **NAME**: Name of the final executable (`push_swap`).
+- **CC**: C compiler (`cc`).
+- **CFLAGS**: Compilation flags (`-Wall -Wextra -Werror`), enabling compiler warnings and treating them as errors.
+- **G**: Debugging flag (`-g`), which includes debugging information in the object files.
+- **INCLUDES**: Directories containing the header files (`include/` and `libft/`).
+- **LIBFT**: Path to the compiled Libft static library (`libft/libft.a`).
+- **SRC_DIR**: Directory containing the source files (`src/`).
+- **OBJ_DIR**: Directory where the compiled object files (`.o`) are stored (`obj/`).
+
+The source files are listed in the `SRCS` variable. The `OBJS` variable automatically converts their paths from `.c` source files to `.o` object files, preserving the directory structure inside `obj/`.
+
+For example:
+
+- `src/main.c` becomes `obj/main.o`.
+- `src/parser/parser.c` becomes `obj/parser/parser.o`.
+- `src/sorting/simple_sort.c` becomes `obj/sorting/simple_sort.o`.
+
+The Makefile creates the necessary directories automatically using `mkdir -p`, so there is no need to create the object directory structure manually.
+
+#### Makefile rules
+
+The following commands are available:
+
+| Command | Description |
+| :--- | :--- |
+| `make` or `make all` | Compiles the project and generates the `push_swap` executable. |
+| `make clean` | Removes the object files and invokes `make clean` inside the Libft directory. |
+| `make fclean` | Performs `clean`, removes the executable, and invokes `make fclean` inside the Libft directory. |
+| `make re` | Performs a complete recompilation by executing `fclean` followed by `all`. |
+
+The compilation process follows these steps:
+
+1. Checks whether the Libft static library (`libft/libft.a`) exists. If it does not, the Libft Makefile is executed to compile it.
+2. Compiles each source file in `src/` into its corresponding object file inside `obj/`.
+3. Links all object files together with `libft/libft.a`.
+4. Generates the final executable named `push_swap`.
+
+The `.PHONY` declaration ensures that `all`, `clean`, `fclean`, and `re` are treated as Makefile commands rather than filenames.
+
+#### Execution
+
+Once compiled, the program can be executed from the project root directory:
+
+```bash
+./push_swap <numbers>
+```
+
+For example:
+
+```bash
+./push_swap 4 67 3 87 23
+```
+
+The program also accepts multiple arguments containing numbers, as well as supported flags that modify its behaviour.
+
+```bash
+./push_swap --bench 4 67 3 87 23
+```
+
+The output consists of the stack operations required to sort the input numbers. These operations can be used by the checker program to verify that the resulting stack is correctly sorted.
+
 ### Resources
 
 References related to the topic and use of AI.
-
-
-## TO DO
-
-Pending tasks:
-
-- Separate logic in main into auxiliary functions
-	- Reduce number of variables in main()
-	- Update error_handler.c file to carry main() logic
-- Test functioning with different cases
-- Use linux checker
-- Print decimals in correct format (currently 0.0000000% but should be 00.00%)
-
-### Tests DONE
-
-#### SUCCESS
-
-##### Error handling (parsing)
-
-OK
-
-##### Program execution
-
-- `./push_swap 0`-> OK. No moves printed. Bench prints out Adaptive / O(n2) and 0% disorder metric.
-- `./push_swap 0 1`-> OK. No moves printed. Bench prints out Adaptive / O(n2) and 0% disorder metric.
-- `./push_swap 0 1 2`-> OK. No moves printed. Bench prints out Adaptive / O(n2) and 0% disorder metric.
-- `./push_swap --simple 3 2 1`-> OK. Forcing simple algorithm works perfectly. Sorts in 2 moves.
-- `ARG="4 67 3 87 23"; ./push_swap --bench --adaptive $ARG 2>bench.txt` -> OK. A function has been added called ft_printf_err to print out bench in stderr.
-
-#### FAIL
-
-##### Program execution
-
-- `./push_swap 3 2 1`-> KO. Makes 11 moves, but the program should choose a --simple strategy (2 moves).
-- `./push_swap --medium 3 2 1` -> KO. Makes 9 moves, but the program should force "sort-three" strategy.
-- `./push_swap --complex 3 2 1 `-> KO. Makes 11 moves, but the program should force "sort-three" strategy.
-- `ARG="4 67 3 87 23"; ./push_swap --adaptive $ARG | wc -l`-> KO (Performance). Example in subject. It works correctly but performs 29 moves against the 13 in the example.
-- ` shuf -i 0-9999 -n 500 > args.txt ; ./push_swap $(cat args.txt) | wc -l`-> KO (Performance). Example in subject. It works correctly but performs 34889 moves against the 6784 in the example.
-- COMPLEX ALGORITHM! Does too many moves, for 500 we get a better result with medium than with complex (5000 vs 37000 aprox).
-
-### Checker linux (examples to execute)
-
-`./push_swap --bench --complex $(cat args_100.txt) | ./checker_linux $(cat args_100.txt)`-> we need a .txt that contains a list of numbers and check with pipe checker. -> TODO DA OK :)
-
-
-### Inner testing [PARA IRENE]
-
-1. Compile makefile for testers (bash)
-	- `test_operations` -> test all operations and sorting algorithms
-	- `test_parser` -> test parser functions
-	- `test_utils` -> test util auxiliary functions
-	- `test_bench` -> test bench functions
-	- `test_stack` -> test stack functions
-	- `test` -> test all of the above (note that if one test fails, the execution of the tests stops)
-
-2. Compile makefile for debugged main (bash)
-	- `make all` -> to compile the whole program
-	- `./push_swap [--BENCH] [--FLAG] "array of ints"` -> to execute the program
-
-	LIVE CODING: Nos van a pedir crear una flag para imprimir el número total de operaciones (SOLO), sin los movimientos. Ya tenemos el sistema creado, pero para tenerlo en cuenta.
 

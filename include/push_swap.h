@@ -93,6 +93,7 @@ int			print_err(t_error err, char *s);
 int			print_invalid_input(char *s);
 int			check_duplicates(int *nums, int size);
 int			is_numeric(char *s);
+int			is_numeric_arr(char **s);
 
 // === OPERATIONS ===
 
@@ -130,9 +131,15 @@ int			*parser(char **argv, t_options *options, int *size);
 
 // === SORTING ===
 
+// --- Efficient sort ---
+void		sort_two(t_stack *a, t_options *options);
+void		sort_three(t_stack *a, t_options *options);
+void		sort_four(t_stack *a, t_options *options);
+void		sort_five(t_stack *a, t_options *options);
+void		efficient_sort(t_stack *stack_a, t_options *options);
+
 // --- Simple sort ---
 int			get_min_position(t_stack *a);
-void		sort_three(t_stack *a, t_options *options);
 void		move_min_to_top(t_stack *a, t_options *options);
 void		simple_sort(t_stack *a, t_options *options);
 

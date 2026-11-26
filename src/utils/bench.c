@@ -12,6 +12,9 @@
 
 #include "../../include/push_swap.h"
 
+/// @brief Prints out bench metrics after sorting.
+/// @param disorder Percentage of disorder [00.00 - 100.00].
+/// @param options Options struct.
 void	print_bench(float disorder, t_options *options)
 {
 	t_moves	*moves;
@@ -19,6 +22,7 @@ void	print_bench(float disorder, t_options *options)
 	char	*strategy;
 	char	*complexity;
 
+	disorder *= 100;
 	moves = options->moves;
 	total_ops = total_moves(moves);
 	strategy = print_strategy(options);
@@ -35,6 +39,9 @@ void	print_bench(float disorder, t_options *options)
 		moves->rra, moves->rrb, moves->rrr);
 }
 
+/// @brief Returns a string with the strategy selected.
+/// @param options Options struct.
+/// @return String with the selected strategy or "Error" if not found.
 char	*print_strategy(t_options *options)
 {
 	if (options->strategy == STRATEGY_ADAPTIVE)
@@ -45,9 +52,13 @@ char	*print_strategy(t_options *options)
 		return ("Medium");
 	if (options->strategy == STRATEGY_COMPLEX)
 		return ("Complex");
-	return ("Error.");
+	return ("Error");
 }
 
+/// @brief Returns a string with the complexity (depending on options).
+/// @param options Options struct.
+/// @param disorder Percentage of disorder [00.00 - 100.00].
+/// @return String with the selected complexity or "Error" if not found.
 char	*print_complexity(t_options *options, float disorder)
 {
 	if (options->strategy == STRATEGY_ADAPTIVE)
@@ -58,9 +69,12 @@ char	*print_complexity(t_options *options, float disorder)
 		return ("O(n√n)");
 	if (options->strategy == STRATEGY_COMPLEX)
 		return ("O(n log n)");
-	return ("Error.");
+	return ("Error");
 }
 
+/// @brief Returns a string with the complexity (depending on strategy).
+/// @param disorder Percentage of disorder [00.00 - 100.00].
+/// @return String with the selected complexity or "Error" if not found.
 char	*print_adaptive(float disorder)
 {
 	if (disorder >= 0 && disorder < 20.0)
@@ -72,6 +86,9 @@ char	*print_adaptive(float disorder)
 	return ("Error.");
 }
 
+/// @brief Calculates total moves made to sort stack.
+/// @param moves Moves struct.
+/// @return Integer with total number of moves.
 int	total_moves(t_moves *moves)
 {
 	int	total;
