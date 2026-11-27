@@ -71,6 +71,7 @@ void	*free_options(t_options *options)
 	if (!options)
 		return (NULL);
 	options->bench = 0;
+	options->checker = 0;
 	options->strategy = 0;
 	free_moves(options->moves);
 	free(options);

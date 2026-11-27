@@ -43,7 +43,8 @@ void	sa(t_stack *a, t_options *options, int is_ss)
 	swap(a);
 	if (!is_ss)
 	{
-		write(1, "sa\n", 3);
+		if (!options->checker)
+			write(1, "sa\n", 3);
 		options->moves->sa++;
 	}
 }
@@ -57,7 +58,8 @@ void	sb(t_stack *b, t_options *options, int is_ss)
 	swap(b);
 	if (!is_ss)
 	{
-		write(1, "sb\n", 3);
+		if (!options->checker)
+			write(1, "sb\n", 3);
 		options->moves->sb++;
 	}
 }
@@ -70,6 +72,7 @@ void	ss(t_stack *a, t_stack *b, t_options *options)
 {
 	sa(a, options, 1);
 	sb(b, options, 1);
-	write(1, "ss\n", 3);
+	if (!options->checker)
+		write(1, "ss\n", 3);
 	options->moves->ss++;
 }

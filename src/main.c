@@ -68,7 +68,7 @@ void	start_sorting(t_stack *stack, t_options *options, int *size)
 	disorder = 0.0;
 	disorder = compute_disorder(stack, *size);
 	select_strategy(stack, options, disorder);
-	if (options->bench == 1)
+	if (options->bench == 1 && options->checker == 0)
 		print_bench(disorder, options);
 }
 

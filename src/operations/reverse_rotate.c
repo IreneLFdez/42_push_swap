@@ -40,7 +40,8 @@ void	rra(t_stack *a, t_options *options, int is_rrr)
 	reverse_rotate(a);
 	if (!is_rrr)
 	{
-		write(1, "rra\n", 4);
+		if (!options->checker)
+			write(1, "rra\n", 4);
 		options->moves->rra++;
 	}
 }
@@ -54,7 +55,8 @@ void	rrb(t_stack *b, t_options *options, int is_rrr)
 	reverse_rotate(b);
 	if (!is_rrr)
 	{
-		write(1, "rrb\n", 4);
+		if (!options->checker)
+			write(1, "rrb\n", 4);
 		options->moves->rrb++;
 	}
 }
@@ -67,6 +69,7 @@ void	rrr(t_stack *a, t_stack *b, t_options *options)
 {
 	rra(a, options, 1);
 	rrb(b, options, 1);
-	write(1, "rrr\n", 4);
+	if (!options->checker)
+		write(1, "rrr\n", 4);
 	options->moves->rrr++;
 }

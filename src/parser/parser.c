@@ -29,7 +29,7 @@ int	is_flag(char *s)
 		return (3);
 	if (ft_strncmp(s, "--bench", 8) == 0)
 		return (4);
-	if (is_numeric(s))
+	if (is_numeric(s) || is_numeric_arr(ft_split(s, ' ')))
 		return (5);
 	return (-1);
 }
@@ -90,7 +90,7 @@ int	find_index(int value, int *sorted_arr, int size)
 /// @param argv Parameters passed to program.
 /// @param index Index where array starts (skip flags).
 /// @param size Size of array (by reference).
-/// @return Index of value in sorted array or -1 if not found.
+/// @return Array of integers or NULL on error.
 int	*parse_numbers(char **argv, int index, int *size)
 {
 	int		i;
@@ -110,7 +110,7 @@ int	*parse_numbers(char **argv, int index, int *size)
 			return (free(arr_nums), NULL);
 		j = 0;
 		if (!is_numeric_arr(split))
-			return (free(arr_nums), free(split), NULL);
+			return (free(arr_nums), free_split(split), NULL);
 		while (split[j])
 			arr_nums[i++] = ft_atoi(split[j++]);
 		free_split(split);
@@ -129,7 +129,7 @@ int	*parser(char **argv, t_options *options, int *size)
 	int	index;
 	int	*original_arr;
 
-	if (!options || !argv || !*argv)
+	if (!options || !argv)
 		return (NULL);
 	index = parse_flags(argv, options);
 	if (index < 1)

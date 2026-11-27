@@ -72,16 +72,6 @@ void	simple_sort(t_stack *a, t_options *options)
 	b = initialize_stack();
 	if (!a || a->size <= 1)
 		return ;
-	if (a->size == 2)
-	{
-		sort_two(a, options);
-		return ;
-	}
-	if (a->size <= 3)
-	{
-		sort_three(a, options);
-		return ;
-	}
 	while (a->size > 3)
 	{
 		move_min_to_top(a, options);

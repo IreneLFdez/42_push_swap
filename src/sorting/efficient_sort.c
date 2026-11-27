@@ -32,7 +32,7 @@ void	sort_three(t_stack *a, t_options *options)
 	int	second;
 	int	third;
 
-	if (!a || a->size < 3)
+	if (!a || a->size != 3)
 		return ;
 	first = a->top->value;
 	second = a->top->next->value;
@@ -60,14 +60,16 @@ void	sort_three(t_stack *a, t_options *options)
 /// @param options Reference to selected flags and move count.
 void	sort_four(t_stack *a, t_options *options)
 {
-	// int	first;
-	// int	second;
-	// int	third;
-	// int	forth;
+	t_stack	*b;
 
-	(void)options;
-	if (!a || a->size < 4)
+	if (!a || a->size != 4)
 		return ;
+	if (a->top->index != 0)
+		move_min_to_top(a, options);
+	b = initialize_stack();
+	pb(a, b, options);
+	sort_three(a, options);
+	pa(a, b, options);
 }
 
 /// @brief Sort stack of size 5.
@@ -75,15 +77,20 @@ void	sort_four(t_stack *a, t_options *options)
 /// @param options Reference to selected flags and move count.
 void	sort_five(t_stack *a, t_options *options)
 {
-	// int	first;
-	// int	second;
-	// int	third;
-	// int	forth;
-	// int	fifth;
+	t_stack	*b;
 
-	(void)options;
-	if (!a || a->size < 5)
+	if (!a || a->size != 5)
 		return ;
+	if (a->top->index != 0)
+		move_min_to_top(a, options);
+	b = initialize_stack();
+	pb(a, b, options);
+	if (a->top->index != 1)
+		move_min_to_top(a, options);
+	pb(a, b, options);
+	sort_three(a, options);
+	pa(a, b, options);
+	pa(a, b, options);
 
 }
 

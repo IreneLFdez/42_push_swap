@@ -45,6 +45,7 @@ t_options	*initialize_options(void)
 	if (!options)
 		return (NULL);
 	options->bench = 0;
+	options->checker = 0;
 	options->strategy = STRATEGY_ADAPTIVE;
 	options->moves = initialize_moves();
 	return (options);

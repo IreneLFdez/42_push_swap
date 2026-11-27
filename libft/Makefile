@@ -7,6 +7,9 @@ ARFLAGS	:= rcs
 
 PRINTF	:= printf/libftprintf.a
 
+GNL_SRC	:= 	get_next_line/get_next_line.c		\
+			get_next_line/get_next_line_utils.c
+
 SRCS	:=	ft_isalpha.c		\
 			ft_isdigit.c		\
 			ft_isalnum.c		\
@@ -49,8 +52,9 @@ SRCS	:=	ft_isalpha.c		\
 			ft_lstdelone.c		\
 			ft_lstclear.c		\
 			ft_lstiter.c		\
-			ft_lstmap.c
-			
+			ft_lstmap.c			\
+			$(GNL_SRC)
+
 OBJS	:= $(SRCS:.c=.o)
 
 all : $(NAME)

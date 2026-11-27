@@ -15,7 +15,6 @@
 # define PUSH_SWAP_H
 
 // --- 2. System Headers ---
-//# include <stdio.h>
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
@@ -45,6 +44,7 @@ typedef enum e_error
 	ERR_INVALID_INPUT = -1,
 	ERR_MEMORY = -2,
 	ERR_PARSING = -3,
+	ERR_NOT_SORTED = -4
 }	t_error;
 
 typedef enum e_strategy
@@ -73,6 +73,7 @@ typedef struct s_moves
 typedef struct s_options
 {
 	int			bench;
+	int			checker;
 	t_strategy	strategy;
 	t_moves		*moves;
 }				t_options;

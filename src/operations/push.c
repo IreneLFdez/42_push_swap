@@ -45,7 +45,8 @@ void	push(t_stack *dest, t_stack *src)
 void	pa(t_stack *a, t_stack *b, t_options *options)
 {
 	push(a, b);
-	write(1, "pa\n", 3);
+	if (!options->checker)
+		write(1, "pa\n", 3);
 	options->moves->pa++;
 }
 
@@ -56,6 +57,7 @@ void	pa(t_stack *a, t_stack *b, t_options *options)
 void	pb(t_stack *a, t_stack *b, t_options *options)
 {
 	push(b, a);
-	write(1, "pb\n", 3);
+	if (!options->checker)
+		write(1, "pb\n", 3);
 	options->moves->pb++;
 }

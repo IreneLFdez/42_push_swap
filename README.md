@@ -26,7 +26,7 @@ The program is divided into several folders that help maintain a cohesion with t
 - **src/errors**/error_handler.c	: This script carries the logic of printing out errors, with the use of the t_error enum.
 - **src/operations**/*.c			: Contains the scripts for the push, swap, rotate, and reverse rotate operations to the stacks.
 - **src/parser**/parser.c			: This script handles the parsing logic. It processes a variable number of arguments passed to the program and interprets the strings as either flags or the array of integers that will comprise the stack.
-- **src/sorting**/*.c				: Contains the scripts for the simple, medium, and complex sorting algorithms.
+- **src/sorting**/*.c				: Contains the scripts for the simple, medium, and complex sorting algorithms. An additional script has been added for "effective" sorting, which forces more effective sorting algorithms to arrays of 5 or less integers, ignoring the disorder metric.
 - **src/utils**/*.c					: Auxiliary logic necessary for the program. Contains the scripts to print out the bench, clean up any unused arrays or stacks (frees memory), and handle the t_options struct logic and the t_stack and t_node structs's logic.
 
 #### Algorithm steps
@@ -44,7 +44,7 @@ The program is divided into several folders that help maintain a cohesion with t
 10. Free memory
 
 
-#### Main logic
+#### Program logic
 
 ```c
 int	main(int argc, char **argv)
@@ -82,16 +82,16 @@ int	main(int argc, char **argv)
 	index = parse_flags(argv, options);
 
 	if (index < 0)
-		return (print_err(err));
+		return (print_err(ERR_PARSING));
 
 	/* =========================================
 	   3. PARSE NUMBERS
 	========================================= */
 
-	original_arr = parse_numbers(argv, index, &err, &size);
+	original_arr = parse_numbers(argv, index, &size);
 
-	if (err < 0)
-		return (print_err(err));
+	if (!original_arr)
+		return (print_err(ERR_PARSING));
 
 	/* =========================================
 	   4. CHECK DUPLICATES
@@ -137,7 +137,7 @@ int	main(int argc, char **argv)
 	========================================= */
 
 	if (options->bench == 1)
-		print_bench(disorder * 100 / 100, options);
+		print_bench(disorder, options);
 
 	/* =========================================
 	   10. MEMORY CLEANUP
@@ -163,6 +163,10 @@ int	main(int argc, char **argv)
 	return (0);
 }
 ```
+
+#### Bonus
+
+Describe here how checker is created.
 
 #### Error handling
 
@@ -241,12 +245,104 @@ For example:
 The program also accepts multiple arguments containing numbers, as well as supported flags that modify its behaviour.
 
 ```bash
-./push_swap --bench 4 67 3 87 23
+./push_swap --bench --medium 4 67 3 87 23
 ```
 
 The output consists of the stack operations required to sort the input numbers. These operations can be used by the checker program to verify that the resulting stack is correctly sorted.
+
+#### Checker
+
+Describe here how checker is used with push swap program.
+
+#### Valgrind check
+
+To check for memory leaks, the following valgrind command can be executed:
+
+```bash
+ % valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all --track-origins=yes ./push_swap <numbers>
+```
 
 ### Resources
 
 References related to the topic and use of AI.
 
+#### AI use
+
+AI has been used to understand the logic of the function read() from the library <unistd.h> when executing two programs using pipes.
+
+#### Libraries used
+
+##### <unistd.h>
+
+##### <stdlib.h>
+
+##### <limits.h>
+
+
+### Contributions
+
+#### ilopez-f
+
+- Operations
+- Sorting algorithms
+
+#### helemart
+
+- Parsing
+- Bench
+- Checker
+
+# TO DO
+
+- Manejar error MAX_INT MIN_INT. No debe procesarlo como número.
+- Lo que sea que está pasando aquí:
+```bash
+./push_swap --bench --simple 5 4 3 2 1
+rra
+pb
+rra
+pb
+sa
+rra
+pa
+pa
+pb
+pb
+pa
+pa
+[bench] disorder:	100.000%
+[bench] strategy:	Simple / O(n^2)
+[bench] total_ops:	12
+[bench] sa:	1 sb:	0 ss:	0 pa:	4 pb:	4
+[bench] ra:	0 rb:	0 rr:	0 rra:	3 rrb:	0 rrr:	0
+
+ % ./push_swap --bench --medium 5 4 3 2 1
+rra
+pb
+rra
+pb
+sa
+rra
+pa
+pa
+[bench] disorder:	100.000%
+[bench] strategy:	Medium / O(n√n)
+[bench] total_ops:	8
+[bench] sa:	1 sb:	0 ss:	0 pa:	2 pb:	2
+[bench] ra:	0 rb:	0 rr:	0 rra:	3 rrb:	0 rrr:	0
+
+ % ./push_swap --bench --complex 5 4 3 2 1
+rra
+pb
+rra
+pb
+sa
+rra
+pa
+pa
+[bench] disorder:	100.000%
+[bench] strategy:	Complex / O(n log n)
+[bench] total_ops:	8
+[bench] sa:	1 sb:	0 ss:	0 pa:	2 pb:	2
+[bench] ra:	0 rb:	0 rr:	0 rra:	3 rrb:	0 rrr:	0
+```
