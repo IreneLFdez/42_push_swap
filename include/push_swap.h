@@ -6,7 +6,7 @@
 /*   By: ilopez-f <ilopez-f@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:06:59 by helemart          #+#    #+#             */
-/*   Updated: 2026/11/24 19:26:14 by ilopez-f         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:39:03 by ilopez-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,7 @@ typedef enum e_error
 	SUCCESS = 0,
 	ERR_INVALID_INPUT = -1,
 	ERR_MEMORY = -2,
-	ERR_PARSING = -3,
-	ERR_NOT_SORTED = -4
+	ERR_PARSING = -3
 }	t_error;
 
 typedef enum e_strategy
@@ -90,10 +89,10 @@ void		start_sorting(t_stack *stack, t_options *options, int *size);
 // === ERRORS ===
 
 // --- Error handler ---
-int			print_err(t_error err, char *s);
-int			print_invalid_input(char *s);
+int			print_err(t_error err);
 int			check_duplicates(int *nums, int size);
-int			is_numeric(char *s);
+int			in_range(char *s);
+int			is_valid_number(char *s);
 int			is_numeric_arr(char **s);
 
 // === OPERATIONS ===

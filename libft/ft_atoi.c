@@ -15,7 +15,7 @@
 int	ft_atoi(const char *nptr)
 {
 	int		i;
-	int		num;
+	long	num;
 	int		sign;
 
 	i = 0;
@@ -34,5 +34,7 @@ int	ft_atoi(const char *nptr)
 		num = num * 10 + (nptr[i] - '0');
 		i++;
 	}
+	if ((num * sign) > INT_MAX || (num * sign) < INT_MIN)
+		return (0);
 	return (num * sign);
 }

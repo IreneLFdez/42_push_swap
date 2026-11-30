@@ -69,7 +69,9 @@ void	sort_four(t_stack *a, t_options *options)
 	b = initialize_stack();
 	pb(a, b, options);
 	sort_three(a, options);
-	pa(a, b, options);
+	while (b->size != 0)
+		pa(a, b, options);
+	free_stack(b);
 }
 
 /// @brief Sort stack of size 5.
@@ -89,9 +91,9 @@ void	sort_five(t_stack *a, t_options *options)
 		move_min_to_top(a, options);
 	pb(a, b, options);
 	sort_three(a, options);
-	pa(a, b, options);
-	pa(a, b, options);
-
+	while (b->size != 0)
+		pa(a, b, options);
+	free_stack(b);
 }
 
 /// @brief Sort stack of size 5 or less.

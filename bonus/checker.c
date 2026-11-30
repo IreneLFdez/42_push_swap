@@ -26,10 +26,13 @@ int	main(int argc, char **argv)
 	arr = parse_numbers(argv, 1, &size);
 	if (!arr)
 		return (write(2, "Error\n", 6), -ERR_INVALID_INPUT);
+	if (check_duplicates(arr, size))
+		return (free(arr), -ERR_PARSING);
 	stack_a = create_stack_checker(arr, size);
+	free(arr);
 	stack_b = initialize_stack();
 	if (!stack_a || !stack_b)
-		return (-ERR_PARSING);
+		return (free_stacks(stack_a, stack_b), -ERR_PARSING);
 	result = sort_stack_checker(stack_a, stack_b);
 	free_stacks(stack_a, stack_b);
 	return (result);

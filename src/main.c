@@ -40,7 +40,7 @@ void	select_strategy(t_stack *stack_a, t_options *options, float disorder)
 		return ;
 	if (stack_a->size <= 5)
 		efficient_sort(stack_a, options);
-	if (options->strategy == STRATEGY_SIMPLE)
+	else if (options->strategy == STRATEGY_SIMPLE)
 		simple_sort(stack_a, options);
 	else if (options->strategy == STRATEGY_MEDIUM)
 		medium_sort(stack_a, options);
@@ -81,20 +81,20 @@ int	main(int argc, char **argv)
 	int			size;
 
 	if (argc < 2)
-		return (print_err(ERR_INVALID_INPUT, argv[0]));
+		return (print_err(ERR_INVALID_INPUT));
 	size = 0;
 	options = initialize_options();
 	original_arr = parser(argv, options, &size);
 	if (!original_arr)
-		return (free_options(options), print_err(ERR_PARSING, NULL));
+		return (free_options(options), print_err(ERR_PARSING));
 	sorted_arr = sort_array(original_arr, size);
 	if (!sorted_arr)
 		return (free_all(NULL, options, original_arr, NULL),
-			print_err(ERR_MEMORY, NULL));
+			print_err(ERR_MEMORY));
 	stack_a = fill_stack(original_arr, sorted_arr, size);
 	if (!stack_a)
 		return (free_all(NULL, options, original_arr, sorted_arr),
-			print_err(ERR_MEMORY, NULL));
+			print_err(ERR_MEMORY));
 	start_sorting(stack_a, options, &size);
 	free_all(stack_a, options, original_arr, sorted_arr);
 	return (0);

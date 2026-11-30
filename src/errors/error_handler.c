@@ -15,27 +15,11 @@
 /// @brief Prints out error in terminal and returns error number.
 /// @param err t_error enum for error types.
 /// @return Integer unsigned value of error.
-int	print_err(t_error err, char *s)
+int	print_err(t_error err)
 {
-	if (err == ERR_INVALID_INPUT)
-		print_invalid_input(s);
-	else
+	if (err != ERR_INVALID_INPUT)
 		write(2, "Error\n", 6);
 	return (-err);
-}
-
-/// @brief Prints out invalid input error in terminal and returns error number.
-/// @param s string to print out.
-/// @return Integer unsigned value of invalid input error.
-int	print_invalid_input(char *s)
-{
-	int	i;
-
-	i = 0;
-	while (s[i])
-		write(2, &s[i++], 1);
-	write(2, "\n", 1);
-	return (-ERR_INVALID_INPUT);
 }
 
 /// @brief Checks if there are duplicates in an array of integers.
@@ -64,25 +48,44 @@ int	check_duplicates(int *nums, int size)
 	return (SUCCESS);
 }
 
-int	is_numeric(char *s)
+/// @brief Checks if number string is in range (MIN and MAX integers).
+/// @param s String to check (already verified that contains a signed int).
+/// @return 1 if number string is in range, 0 if not.
+int	in_range(char *s)
 {
-	int	j;
+	long	num;
 
-	j = 0;
-	while (s[j])
-	{
-		if (s[j] == '+' || s[j] == '-')
-			j++;
-		if (!ft_isdigit(s[j]))
-			return (0);
-		j++;
-	}
+	num = ft_atoi(s);
+	if (ft_strncmp(s, "0", 2) != 0 && num == 0)
+		return (0);
 	return (1);
 }
 
 /// @brief Checks if string contains only digits.
 /// @param s String to check.
-/// @return 1 if strings are either signed integers or space, 0 if not.
+/// @return 1 if string is signed integers or a space, 0 if not.
+int	is_valid_number(char *s)
+{
+	int		i;
+
+	i = 0;
+	if (s[i] == '+' || s[i] == '-')
+		i++;
+	if (!s[i])
+		return (0);
+	while (s[i])
+	{
+		if (!ft_isdigit(s[i++]))
+			return (0);
+	}
+	if (!in_range(s))
+		return (0);
+	return (1);
+}
+
+/// @brief Checks if an array of strings contains valid digits.
+/// @param s Array of strings to check.
+/// @return 1 if all strings are either signed integers, 0 if not.
 int	is_numeric_arr(char **s)
 {
 	int	i;
@@ -91,7 +94,7 @@ int	is_numeric_arr(char **s)
 		return (0);
 	i = 0;
 	while (s[i])
-		if (!is_numeric(s[i++]))
+		if (!is_valid_number(s[i++]))
 			return (0);
 	return (1);
 }

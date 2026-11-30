@@ -6,7 +6,7 @@
 /*   By: ilopez-f <ilopez-f@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 13:13:15 by ilopez-f          #+#    #+#             */
-/*   Updated: 2026/11/24 12:42:27 by ilopez-f         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:40:24 by ilopez-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,22 +80,22 @@ int	get_max_position(t_stack *stack)
 	int		max_val;
 	int		max_pos;
 	int		i;
-	t_node	*tmp;
+	t_node	*temp;
 
 	if (!stack || !stack->top)
 		return (0);
 	max_val = stack->top->index;
 	max_pos = 0;
 	i = 0;
-	tmp = stack->top;
-	while (tmp)
+	temp = stack->top;
+	while (temp)
 	{
-		if (tmp->index > max_val)
+		if (temp->index > max_val)
 		{
-			max_val = tmp->index;
+			max_val = temp->index;
 			max_pos = i;
 		}
-		tmp = tmp->next;
+		temp = temp->next;
 		i++;
 	}
 	return (max_pos);

@@ -6,7 +6,7 @@
 
 ### Description
 
-Presentation of the project, goal, and brief overlook.
+For this project, you must write a program named push_swap that calculates and displays the shortest sequence of instructions needed to sort the received list of integers using two stacks and specific operations.
 
 #### Structure
 
@@ -17,8 +17,9 @@ The program is divided into several folders that help maintain a cohesion with t
 
 ##### libft/
 
-- **libft**/*.c			: Libft project. Contains auxiliary functions developed for a previous project that have been incorporated to the push_swap program, without the need to implement them again. This project has its own Makefile, which is compiled through the Makefile of the push_swap program.
-- **libft**/printf/*.c	: Ft_printf project. Contains all necessary functions for the use of the ft_printf function, a (pseudo)copy of the printf function in stdio.h library. Additional scripts have been added to this project to accommodate the printing of float values, not required for the ft_printf project.
+- **libft**/*.c				: Libft project. Contains auxiliary functions developed for a previous project that have been incorporated to the push_swap program, without the need to implement them again. This project has its own Makefile, which is compiled through the Makefile of the push_swap program.
+- **libft**/printf/*.c		: Ft_printf project. Contains all necessary functions for the use of the ft_printf function, a (pseudo)copy of the printf function in stdio.h library. Additional scripts have been added to this project to accommodate the printing of float values, not required for the ft_printf project.
+- **libft**/get_next_line/*.c	: Get_next_line project. Contains all necessary functions for the use of get_next_line function.
 
 ##### src/
 
@@ -42,6 +43,20 @@ The program is divided into several folders that help maintain a cohesion with t
 8. Select sorting strategy and execute sorting algorithm
 9. Check if benchmark was selected
 10. Free memory
+
+#### Selected Algorithms Justification
+
+- **Simple Algorithm — Selection Sort (O(n²))**:
+This algorithm repeatedly locates the current minimum in stack `a`, rotates it to the top via the shortest path (`ra` or `rra`), and pushes it to stack `b` (`pb`) until only three elements remain. Selection sort is easy to verify and maintain for small inputs or explicit `--simple` executions.
+
+- **Medium Algorithm — Chunk / Range-Based Sort (O(n√n))**:
+A sliding-window chunk sort was chosen instead of a classic array-based bucket sort or fixed closed partitions, proving more efficient because advancing a dynamic upper bound (`i + chunk_size`) as elements are pushed to stack `b` avoids getting stuck rotating the stack in search of the last isolated elements of a fixed block, and conditional `rb`/`rr` rotations allow overlapping moves on `a` and `b` in a single instruction, reducing the total number of operations while keeping complexity within $O(n√{n})$.
+
+	- **Chunk Size Formula Justification**:
+The base integer square root $√{n}$ is computed via `(chunk_size + 1) <= a->size / (chunk_size + 1)` to stay within $O(n√{n})$ without overflows or external math functions. A scale proportional to $√{n}$ balances search rotations in `a` against maximum-extraction rotations in `b`, and applying `* 3 / 2` ($n \le 100$) or `* 4 / 3` ($n > 100$) slightly widens the active window to reduce redundant `ra`/`rra` moves in practice.
+
+- **Complex Algorithm — Radix Sort (O(n log n)**):
+Using a bit-based LSD radix approach over normalized value indices delivers consistent $O(n \log n)$ scaling in terms of stack operations. Each bit pass processes every element deterministically using push and rotate operations without relying on input-sensitive pivots, ensuring reliable operation counts for large inputs such as 100 and 500 elements.
 
 
 #### Program logic
@@ -166,7 +181,9 @@ int	main(int argc, char **argv)
 
 #### Bonus
 
-Describe here how checker is created.
+For the bonus part of this project we were asked to recreate the **checker program** that is provided by default with the subject.
+
+The `checker` program takes stack `a` as an argument in the form of a list of integers. If no argument is given, the program terminates and displays nothing. During execution, checker will wait for and read a list of instructions, and the program will execute them using the stack received as an argument. If, after executing all the instructions, stack `a` is sorted and stack `b` is empty, then checker will display `OK` on `stdout`. In any other case, it must display `KO` on `stdout`. In case of an error, it must display `Error` followed by a \n on `stderr`.
 
 #### Error handling
 
@@ -218,6 +235,7 @@ The following commands are available:
 | `make clean` | Removes the object files and invokes `make clean` inside the Libft directory. |
 | `make fclean` | Performs `clean`, removes the executable, and invokes `make fclean` inside the Libft directory. |
 | `make re` | Performs a complete recompilation by executing `fclean` followed by `all`. |
+| `make bonus` | Compiles the bonus project (checker program) and generates the `checker`executable. |
 
 The compilation process follows these steps:
 
@@ -252,14 +270,47 @@ The output consists of the stack operations required to sort the input numbers. 
 
 #### Checker
 
-Describe here how checker is used with push swap program.
+After executing `make bonus` to compile the checker program into an executable `checker`, we can test it via the two following syntaxes:
+
+##### Check push_swap output
+
+When executing both programs with a pipe `|` command, the output will either be OK or KO, depending on whether the push_swap program sorted the stack correctly or not, respectively, or it will output "Error" on any other case (e.g. duplicate numbers, parameter bigger than MAX_INT or not a decimal number, etc.).
+
+```bash
+./push_swap 5 4 3 2 1 | ./checker 5 4 3 2 1
+```
+
+##### Use checker on its own
+
+We can also execute the checker program on its own. In this case, the program expects an input from the user: each step taken to sort the stack. So this syntax:
+
+```bash
+./checker 5 4 3 2 1
+```
+
+will stop execution until the user inputs a movement, for example, `sa`. After pressing enter, the move will be registered and processed by the program. The user may enter as many moves as they wish. For example:
+
+```bash
+./checker 5 4 3 2 1
+rra
+pb
+rra
+pb
+sa
+rra
+pa
+pa
+```
+
+after the user is done entering moves, the only thing required to finish the program's execution is to press `Ctrl+D`. After this command, the checker program will output either OK, KO, or Error, based on the user's input. In the example above, it should print out OK.
+
 
 #### Valgrind check
 
 To check for memory leaks, the following valgrind command can be executed:
 
 ```bash
- % valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all --track-origins=yes ./push_swap <numbers>
+ valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all --track-origins=yes ./push_swap <numbers>
 ```
 
 ### Resources
@@ -274,9 +325,15 @@ AI has been used to understand the logic of the function read() from the library
 
 ##### <unistd.h>
 
+Used for the functions write() and read(). The latter one used for the bonus part of the project.
+
 ##### <stdlib.h>
 
+Used for memory allocation, i.e. functions malloc() and free().
+
 ##### <limits.h>
+
+Used to check the INT_MAX and INT_MIN values for parsing.
 
 
 ### Contributions
@@ -291,58 +348,3 @@ AI has been used to understand the logic of the function read() from the library
 - Parsing
 - Bench
 - Checker
-
-# TO DO
-
-- Manejar error MAX_INT MIN_INT. No debe procesarlo como número.
-- Lo que sea que está pasando aquí:
-```bash
-./push_swap --bench --simple 5 4 3 2 1
-rra
-pb
-rra
-pb
-sa
-rra
-pa
-pa
-pb
-pb
-pa
-pa
-[bench] disorder:	100.000%
-[bench] strategy:	Simple / O(n^2)
-[bench] total_ops:	12
-[bench] sa:	1 sb:	0 ss:	0 pa:	4 pb:	4
-[bench] ra:	0 rb:	0 rr:	0 rra:	3 rrb:	0 rrr:	0
-
- % ./push_swap --bench --medium 5 4 3 2 1
-rra
-pb
-rra
-pb
-sa
-rra
-pa
-pa
-[bench] disorder:	100.000%
-[bench] strategy:	Medium / O(n√n)
-[bench] total_ops:	8
-[bench] sa:	1 sb:	0 ss:	0 pa:	2 pb:	2
-[bench] ra:	0 rb:	0 rr:	0 rra:	3 rrb:	0 rrr:	0
-
- % ./push_swap --bench --complex 5 4 3 2 1
-rra
-pb
-rra
-pb
-sa
-rra
-pa
-pa
-[bench] disorder:	100.000%
-[bench] strategy:	Complex / O(n log n)
-[bench] total_ops:	8
-[bench] sa:	1 sb:	0 ss:	0 pa:	2 pb:	2
-[bench] ra:	0 rb:	0 rr:	0 rra:	3 rrb:	0 rrr:	0
-```

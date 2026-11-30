@@ -17,6 +17,7 @@
 // --- 2. System Headers ---
 # include <unistd.h>
 # include <stdlib.h>
+# include <limits.h>
 
 // --- 3. Custom Data Types (Enums & Structures) ---
 typedef struct s_list

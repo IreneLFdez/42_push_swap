@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: helemart <helemart@student.42madrid.c      +#+  +:+       +#+        */
+/*   By: ilopez-f <ilopez-f@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:33:48 by helemart          #+#    #+#             */
-/*   Updated: 2026/11/26 18:33:49 by helemart         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:49:19 by ilopez-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,10 +56,11 @@ t_stack	*create_stack_checker(int *arr, int size)
 
 	sorted_arr = sort_array(arr, size);
 	stack_a = fill_stack(arr, sorted_arr, size);
+	free(sorted_arr);
 	return (stack_a);
 }
 
-void	perform_operation(t_stack *stack_a, t_stack *stack_b, char *move,
+int	perform_operation(t_stack *stack_a, t_stack *stack_b, char *move,
 			t_options *options)
 {
 	if (ft_strncmp("sa\n", move, 3) == 0)
@@ -84,6 +85,9 @@ void	perform_operation(t_stack *stack_a, t_stack *stack_b, char *move,
 		rrb(stack_b, options, 0);
 	else if (ft_strncmp("rrr\n", move, 4) == 0)
 		rrr(stack_a, stack_b, options);
+	else
+		return (0);
+	return (1);
 }
 
 /// @brief Performs operations based on move output of push_swap program.
@@ -104,14 +108,15 @@ int	sort_stack_checker(t_stack *stack_a, t_stack *stack_b)
 		if (!move)
 			exit = 1;
 		else
-			perform_operation(stack_a, stack_b, move, options);
+			if (!perform_operation(stack_a, stack_b, move, options))
+				return (write(2, "Error\n", 6), free(move), free_options(options), -ERR_INVALID_INPUT);
 		free(move);
 	}
 	free_options(options);
 	if (is_sorted(stack_a) && stack_b->size == 0)
 		return (write(1, "OK\n", 3), 0);
-	else if (!is_sorted(stack_a) || stack_b->size == 0)
-		return (write(1, "KO\n", 3), -ERR_NOT_SORTED);
+	else if (!is_sorted(stack_a) || stack_b->size != 0)
+		return (write(1, "KO\n", 3), 0);
 	else
 		return (write(2, "Error\n", 6), -ERR_INVALID_INPUT);
 }

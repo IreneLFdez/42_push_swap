@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: helemart <helemart@student.42madrid.c      +#+  +:+       +#+        */
+/*   By: ilopez-f <ilopez-f@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:08:55 by helemart          #+#    #+#             */
-/*   Updated: 2026/11/26 16:08:57 by helemart         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:47:00 by ilopez-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 
 // --- 3. Function Prototypes (Declarations) ---
 void	free_stacks(t_stack *stack_a, t_stack *stack_b);
-void	perform_operation(t_stack *stack_a, t_stack *stack_b, char *move,
+int		perform_operation(t_stack *stack_a, t_stack *stack_b, char *move,
 			t_options *options);
 int		count_numbers_checker(char **str);
 int		sort_stack_checker(t_stack *stack_a, t_stack *stack_b);

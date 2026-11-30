@@ -29,7 +29,7 @@ int	is_flag(char *s)
 		return (3);
 	if (ft_strncmp(s, "--bench", 8) == 0)
 		return (4);
-	if (is_numeric(s) || is_numeric_arr(ft_split(s, ' ')))
+	if (is_valid_number(s) || is_numeric_arr(ft_split(s, ' ')))
 		return (5);
 	return (-1);
 }
